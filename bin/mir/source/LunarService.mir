@@ -1,0 +1,1100 @@
+[ @file = "/Users/zoltanstrebely/SituationalAware/source/LunarService.mc"; @line = 1; @symbol_usingdef<0> = [Toybox,1,6,12]; @symbol_usingdef<1> = [Math,1,13,17]; ]
+using Toybox.Math;
+[ @file = "/Users/zoltanstrebely/SituationalAware/source/LunarService.mc"; @line = 2; @symbol_usingdef<0> = [Toybox,2,6,12]; @symbol_usingdef<1> = [Time,2,13,17]; ]
+using Toybox.Time;
+[ @file = "/Users/zoltanstrebely/SituationalAware/source/LunarService.mc"; @line = 3; @symbol_usingdef<0> = [Toybox,3,6,12]; @symbol_usingdef<1> = [Time,3,13,17]; @symbol_usingdef<2> = [Gregorian,3,18,27]; ]
+using Toybox.Time.Gregorian;
+[ @file = "/Users/zoltanstrebely/SituationalAware/source/LunarService.mc"; @line = 5; @symbol_classdef = [LunarService,5,6,18]; ]
+class LunarService {
+    [ @file = "/Users/zoltanstrebely/SituationalAware/source/LunarService.mc"; @line = 5; ]
+    <init> {
+    }
+    [ @file = "/Users/zoltanstrebely/SituationalAware/source/LunarService.mc"; @line = 5; ]
+    static
+    <init> {
+    }
+    [ @file = "/Users/zoltanstrebely/SituationalAware/source/LunarService.mc"; @line = 7; @symbol_functiondef = [initialize,7,13,23]; ]
+    function initialize() as Void {
+    }
+    [ @file = "/Users/zoltanstrebely/SituationalAware/source/LunarService.mc"; @line = 10; @symbol_functiondef = [radians,10,13,20]; @symbol_param<0> = [degrees,10,21,28]; ]
+    function radians(degrees) {
+_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_10_30_12_4_start:
+[ "/Users/zoltanstrebely/SituationalAware/source/LunarService.mc" 11 8 ]
+        %tmp.1 = lgetv %degrees;
+        symbol [ degrees %tmp.1 11 15 22 ];
+        symbol [ Math %tmp.2 11 25 29 ];
+        %tmp.2 = getm $.Toybox.Math;
+        symbol [ PI %tmp.3 11 30 32 ];
+        %tmp.3 = getv %tmp.2 :PI;
+        %tmp.4 = mul %tmp.1 %tmp.3;
+        %tmp.5 = 180.0;
+        %tmp.6 = div %tmp.4 %tmp.5;
+        ret %tmp.6;
+_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_10_30_12_4_stop:
+    }
+    [ @file = "/Users/zoltanstrebely/SituationalAware/source/LunarService.mc"; @line = 14; @symbol_functiondef = [sinDeg,14,13,19]; @symbol_param<0> = [degrees,14,20,27]; ]
+    function sinDeg(degrees) {
+_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_14_29_16_4_start:
+[ "/Users/zoltanstrebely/SituationalAware/source/LunarService.mc" 15 8 ]
+        symbol [ Math %tmp.1 15 15 19 ];
+        %tmp.1 = getm $.Toybox.Math;
+        symbol [ sin %tmp.2 15 20 23 ];
+        %tmp.2 = getv function %tmp.1 :sin;
+        %tmp.3 = self;
+        symbol [ radians %tmp.4 15 24 31 ];
+        %tmp.4 = getv function %tmp.3 :radians;
+        %tmp.5 = lgetv %degrees;
+        symbol [ degrees %tmp.5 15 32 39 ];
+        %tmp.6 = invoke %tmp.3 %tmp.4(%tmp.5);
+        %tmp.7 = invoke %tmp.1 %tmp.2(%tmp.6);
+        ret %tmp.7;
+_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_14_29_16_4_stop:
+    }
+    [ @file = "/Users/zoltanstrebely/SituationalAware/source/LunarService.mc"; @line = 18; @symbol_functiondef = [cosDeg,18,13,19]; @symbol_param<0> = [degrees,18,20,27]; ]
+    function cosDeg(degrees) {
+_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_18_29_20_4_start:
+[ "/Users/zoltanstrebely/SituationalAware/source/LunarService.mc" 19 8 ]
+        symbol [ Math %tmp.1 19 15 19 ];
+        %tmp.1 = getm $.Toybox.Math;
+        symbol [ cos %tmp.2 19 20 23 ];
+        %tmp.2 = getv function %tmp.1 :cos;
+        %tmp.3 = self;
+        symbol [ radians %tmp.4 19 24 31 ];
+        %tmp.4 = getv function %tmp.3 :radians;
+        %tmp.5 = lgetv %degrees;
+        symbol [ degrees %tmp.5 19 32 39 ];
+        %tmp.6 = invoke %tmp.3 %tmp.4(%tmp.5);
+        %tmp.7 = invoke %tmp.1 %tmp.2(%tmp.6);
+        ret %tmp.7;
+_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_18_29_20_4_stop:
+    }
+    [ @file = "/Users/zoltanstrebely/SituationalAware/source/LunarService.mc"; @line = 22; @symbol_functiondef = [normalize,22,13,22]; @symbol_param<0> = [degrees,22,23,30]; ]
+    function normalize(degrees) {
+_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_22_32_25_4_start:
+[ "/Users/zoltanstrebely/SituationalAware/source/LunarService.mc" 23 8 ]
+        %tmp.1 = lgetv %degrees;
+        symbol [ degrees %tmp.1 23 15 22 ];
+        %tmp.2 = 360.0;
+        symbol [ Math %tmp.3 24 20 24 ];
+        %tmp.3 = getm $.Toybox.Math;
+        symbol [ floor %tmp.4 24 25 30 ];
+        %tmp.4 = getv function %tmp.3 :floor;
+        %tmp.5 = lgetv %degrees;
+        symbol [ degrees %tmp.5 24 31 38 ];
+        %tmp.6 = 360.0;
+        %tmp.7 = div %tmp.5 %tmp.6;
+        %tmp.8 = invoke %tmp.3 %tmp.4(%tmp.7);
+        %tmp.9 = mul %tmp.2 %tmp.8;
+        %tmp.10 = sub %tmp.1 %tmp.9;
+        ret %tmp.10;
+_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_22_32_25_4_stop:
+    }
+    [ @file = "/Users/zoltanstrebely/SituationalAware/source/LunarService.mc"; @line = 28; @symbol_functiondef = [getDays,28,13,20]; @symbol_param<0> = [moment,28,21,27]; ]
+    function getDays(moment) {
+_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_28_29_31_4_start:
+[ "/Users/zoltanstrebely/SituationalAware/source/LunarService.mc" 29 8 ]
+        %tmp.1 = lgetv %moment;
+        symbol [ moment %tmp.1 29 16 22 ];
+        symbol [ value %tmp.2 29 23 28 ];
+        %tmp.2 = getv function %tmp.1 :value;
+        %tmp.3 = invoke %tmp.1 %tmp.2();
+        %tmp.4 = 946728000;
+        %tmp.5 = sub %tmp.3 %tmp.4;
+        symbol [ toDouble %tmp.6 30 13 21 ];
+        %tmp.6 = getv function %tmp.5 :toDouble;
+        %tmp.7 = invoke %tmp.5 %tmp.6();
+        %tmp.8 = 86400.0;
+        %tmp.9 = div %tmp.7 %tmp.8;
+        ret %tmp.9;
+_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_28_29_31_4_stop:
+    }
+    [ @file = "/Users/zoltanstrebely/SituationalAware/source/LunarService.mc"; @line = 34; @symbol_functiondef = [getMoonPosition,34,13,28]; @symbol_param<0> = [moment,34,29,35]; ]
+    function getMoonPosition(moment) {
+_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_34_37_63_4_start:
+[ "/Users/zoltanstrebely/SituationalAware/source/LunarService.mc" 36 8 ]
+        [ "_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_34_37_63_4_start" "_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_34_37_63_4_stop" ]
+        %d.1 = local;
+        symbol [ d %d.1 36 12 13 ];
+        %tmp.1 = self;
+        symbol [ getDays %tmp.2 36 16 23 ];
+        %tmp.2 = getv function %tmp.1 :getDays;
+        %tmp.3 = lgetv %moment;
+        symbol [ moment %tmp.3 36 24 30 ];
+        %tmp.4 = invoke %tmp.1 %tmp.2(%tmp.3);
+        lputv %d.1 %tmp.4;
+        symbol [ d %d.1 36 12 13 ];
+[ "/Users/zoltanstrebely/SituationalAware/source/LunarService.mc" 38 8 ]
+        [ "_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_34_37_63_4_start" "_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_34_37_63_4_stop" ]
+        %l.2 = local;
+        symbol [ l %l.2 38 12 13 ];
+        %tmp.5 = self;
+        symbol [ normalize %tmp.6 38 16 25 ];
+        %tmp.6 = getv function %tmp.5 :normalize;
+        %tmp.7 = 218.316;
+        %tmp.8 = 13.176396;
+        %tmp.9 = lgetv %d.1;
+        symbol [ d %tmp.9 38 48 49 ];
+        %tmp.10 = mul %tmp.8 %tmp.9;
+        %tmp.11 = add %tmp.7 %tmp.10;
+        %tmp.12 = invoke %tmp.5 %tmp.6(%tmp.11);
+        lputv %l.2 %tmp.12;
+        symbol [ l %l.2 38 12 13 ];
+[ "/Users/zoltanstrebely/SituationalAware/source/LunarService.mc" 39 8 ]
+        [ "_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_34_37_63_4_start" "_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_34_37_63_4_stop" ]
+        %m.3 = local;
+        symbol [ m %m.3 39 12 13 ];
+        %tmp.13 = self;
+        symbol [ normalize %tmp.14 39 16 25 ];
+        %tmp.14 = getv function %tmp.13 :normalize;
+        %tmp.15 = 134.963;
+        %tmp.16 = 13.064993;
+        %tmp.17 = lgetv %d.1;
+        symbol [ d %tmp.17 39 48 49 ];
+        %tmp.18 = mul %tmp.16 %tmp.17;
+        %tmp.19 = add %tmp.15 %tmp.18;
+        %tmp.20 = invoke %tmp.13 %tmp.14(%tmp.19);
+        lputv %m.3 %tmp.20;
+        symbol [ m %m.3 39 12 13 ];
+[ "/Users/zoltanstrebely/SituationalAware/source/LunarService.mc" 40 8 ]
+        [ "_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_34_37_63_4_start" "_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_34_37_63_4_stop" ]
+        %f.4 = local;
+        symbol [ f %f.4 40 12 13 ];
+        %tmp.21 = self;
+        symbol [ normalize %tmp.22 40 16 25 ];
+        %tmp.22 = getv function %tmp.21 :normalize;
+        %tmp.23 = 93.272;
+        %tmp.24 = 13.229350;
+        %tmp.25 = lgetv %d.1;
+        symbol [ d %tmp.25 40 47 48 ];
+        %tmp.26 = mul %tmp.24 %tmp.25;
+        %tmp.27 = add %tmp.23 %tmp.26;
+        %tmp.28 = invoke %tmp.21 %tmp.22(%tmp.27);
+        lputv %f.4 %tmp.28;
+        symbol [ f %f.4 40 12 13 ];
+[ "/Users/zoltanstrebely/SituationalAware/source/LunarService.mc" 41 8 ]
+        [ "_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_34_37_63_4_start" "_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_34_37_63_4_stop" ]
+        %elongation.5 = local;
+        symbol [ elongation %elongation.5 41 12 22 ];
+        %tmp.29 = self;
+        symbol [ normalize %tmp.30 41 25 34 ];
+        %tmp.30 = getv function %tmp.29 :normalize;
+        %tmp.31 = 297.850;
+        %tmp.32 = 12.190749;
+        %tmp.33 = lgetv %d.1;
+        symbol [ d %tmp.33 42 34 35 ];
+        %tmp.34 = mul %tmp.32 %tmp.33;
+        %tmp.35 = add %tmp.31 %tmp.34;
+        %tmp.36 = invoke %tmp.29 %tmp.30(%tmp.35);
+        lputv %elongation.5 %tmp.36;
+        symbol [ elongation %elongation.5 41 12 22 ];
+[ "/Users/zoltanstrebely/SituationalAware/source/LunarService.mc" 45 8 ]
+        [ "_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_34_37_63_4_start" "_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_34_37_63_4_stop" ]
+        %solarAnomaly.6 = local;
+        symbol [ solarAnomaly %solarAnomaly.6 45 12 24 ];
+        %tmp.37 = self;
+        symbol [ normalize %tmp.38 45 27 36 ];
+        %tmp.38 = getv function %tmp.37 :normalize;
+        %tmp.39 = 357.529;
+        %tmp.40 = 0.98560028;
+        %tmp.41 = lgetv %d.1;
+        symbol [ d %tmp.41 46 35 36 ];
+        %tmp.42 = mul %tmp.40 %tmp.41;
+        %tmp.43 = add %tmp.39 %tmp.42;
+        %tmp.44 = invoke %tmp.37 %tmp.38(%tmp.43);
+        lputv %solarAnomaly.6 %tmp.44;
+        symbol [ solarAnomaly %solarAnomaly.6 45 12 24 ];
+[ "/Users/zoltanstrebely/SituationalAware/source/LunarService.mc" 49 8 ]
+        [ "_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_34_37_63_4_start" "_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_34_37_63_4_stop" ]
+        %longitude.7 = local;
+        symbol [ longitude %longitude.7 49 12 21 ];
+        %tmp.45 = lgetv %l.2;
+        symbol [ l %tmp.45 49 24 25 ];
+        %tmp.46 = 6.289;
+        %tmp.47 = self;
+        symbol [ sinDeg %tmp.48 50 22 28 ];
+        %tmp.48 = getv function %tmp.47 :sinDeg;
+        %tmp.49 = lgetv %m.3;
+        symbol [ m %tmp.49 50 29 30 ];
+        %tmp.50 = invoke %tmp.47 %tmp.48(%tmp.49);
+        %tmp.51 = mul %tmp.46 %tmp.50;
+        %tmp.52 = add %tmp.45 %tmp.51;
+        %tmp.53 = 1.274;
+        %tmp.54 = self;
+        symbol [ sinDeg %tmp.55 51 22 28 ];
+        %tmp.55 = getv function %tmp.54 :sinDeg;
+        %tmp.56 = 2;
+        %tmp.57 = lgetv %elongation.5;
+        symbol [ elongation %tmp.57 51 33 43 ];
+        %tmp.58 = mul %tmp.56 %tmp.57;
+        %tmp.59 = lgetv %m.3;
+        symbol [ m %tmp.59 51 46 47 ];
+        %tmp.60 = sub %tmp.58 %tmp.59;
+        %tmp.61 = invoke %tmp.54 %tmp.55(%tmp.60);
+        %tmp.62 = mul %tmp.53 %tmp.61;
+        %tmp.63 = add %tmp.52 %tmp.62;
+        %tmp.64 = 0.658;
+        %tmp.65 = self;
+        symbol [ sinDeg %tmp.66 52 22 28 ];
+        %tmp.66 = getv function %tmp.65 :sinDeg;
+        %tmp.67 = 2;
+        %tmp.68 = lgetv %elongation.5;
+        symbol [ elongation %tmp.68 52 33 43 ];
+        %tmp.69 = mul %tmp.67 %tmp.68;
+        %tmp.70 = invoke %tmp.65 %tmp.66(%tmp.69);
+        %tmp.71 = mul %tmp.64 %tmp.70;
+        %tmp.72 = add %tmp.63 %tmp.71;
+        %tmp.73 = 0.214;
+        %tmp.74 = self;
+        symbol [ sinDeg %tmp.75 53 22 28 ];
+        %tmp.75 = getv function %tmp.74 :sinDeg;
+        %tmp.76 = 2;
+        %tmp.77 = lgetv %m.3;
+        symbol [ m %tmp.77 53 33 34 ];
+        %tmp.78 = mul %tmp.76 %tmp.77;
+        %tmp.79 = invoke %tmp.74 %tmp.75(%tmp.78);
+        %tmp.80 = mul %tmp.73 %tmp.79;
+        %tmp.81 = add %tmp.72 %tmp.80;
+        %tmp.82 = 0.186;
+        %tmp.83 = self;
+        symbol [ sinDeg %tmp.84 54 22 28 ];
+        %tmp.84 = getv function %tmp.83 :sinDeg;
+        %tmp.85 = lgetv %solarAnomaly.6;
+        symbol [ solarAnomaly %tmp.85 54 29 41 ];
+        %tmp.86 = invoke %tmp.83 %tmp.84(%tmp.85);
+        %tmp.87 = mul %tmp.82 %tmp.86;
+        %tmp.88 = sub %tmp.81 %tmp.87;
+        lputv %longitude.7 %tmp.88;
+        symbol [ longitude %longitude.7 49 12 21 ];
+[ "/Users/zoltanstrebely/SituationalAware/source/LunarService.mc" 56 8 ]
+        [ "_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_34_37_63_4_start" "_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_34_37_63_4_stop" ]
+        %latitude.8 = local;
+        symbol [ latitude %latitude.8 56 12 20 ];
+        %tmp.89 = 5.128;
+        %tmp.90 = self;
+        symbol [ sinDeg %tmp.91 57 22 28 ];
+        %tmp.91 = getv function %tmp.90 :sinDeg;
+        %tmp.92 = lgetv %f.4;
+        symbol [ f %tmp.92 57 29 30 ];
+        %tmp.93 = invoke %tmp.90 %tmp.91(%tmp.92);
+        %tmp.94 = mul %tmp.89 %tmp.93;
+        %tmp.95 = 0.280;
+        %tmp.96 = self;
+        symbol [ sinDeg %tmp.97 58 22 28 ];
+        %tmp.97 = getv function %tmp.96 :sinDeg;
+        %tmp.98 = lgetv %m.3;
+        symbol [ m %tmp.98 58 29 30 ];
+        %tmp.99 = lgetv %f.4;
+        symbol [ f %tmp.99 58 33 34 ];
+        %tmp.100 = add %tmp.98 %tmp.99;
+        %tmp.101 = invoke %tmp.96 %tmp.97(%tmp.100);
+        %tmp.102 = mul %tmp.95 %tmp.101;
+        %tmp.103 = add %tmp.94 %tmp.102;
+        %tmp.104 = 0.277;
+        %tmp.105 = self;
+        symbol [ sinDeg %tmp.106 59 22 28 ];
+        %tmp.106 = getv function %tmp.105 :sinDeg;
+        %tmp.107 = lgetv %m.3;
+        symbol [ m %tmp.107 59 29 30 ];
+        %tmp.108 = lgetv %f.4;
+        symbol [ f %tmp.108 59 33 34 ];
+        %tmp.109 = sub %tmp.107 %tmp.108;
+        %tmp.110 = invoke %tmp.105 %tmp.106(%tmp.109);
+        %tmp.111 = mul %tmp.104 %tmp.110;
+        %tmp.112 = add %tmp.103 %tmp.111;
+        %tmp.113 = 0.173;
+        %tmp.114 = self;
+        symbol [ sinDeg %tmp.115 60 22 28 ];
+        %tmp.115 = getv function %tmp.114 :sinDeg;
+        %tmp.116 = 2;
+        %tmp.117 = lgetv %elongation.5;
+        symbol [ elongation %tmp.117 60 33 43 ];
+        %tmp.118 = mul %tmp.116 %tmp.117;
+        %tmp.119 = lgetv %f.4;
+        symbol [ f %tmp.119 60 46 47 ];
+        %tmp.120 = sub %tmp.118 %tmp.119;
+        %tmp.121 = invoke %tmp.114 %tmp.115(%tmp.120);
+        %tmp.122 = mul %tmp.113 %tmp.121;
+        %tmp.123 = add %tmp.112 %tmp.122;
+        lputv %latitude.8 %tmp.123;
+        symbol [ latitude %latitude.8 56 12 20 ];
+[ "/Users/zoltanstrebely/SituationalAware/source/LunarService.mc" 62 8 ]
+        %tmp.124 = newa 2;
+        %tmp.125 = self;
+        symbol [ normalize %tmp.126 62 16 25 ];
+        %tmp.126 = getv function %tmp.125 :normalize;
+        %tmp.127 = lgetv %longitude.7;
+        symbol [ longitude %tmp.127 62 26 35 ];
+        %tmp.128 = invoke %tmp.125 %tmp.126(%tmp.127);
+        %tmp.129 = dup %tmp.124;
+        %tmp.130 = aputv %tmp.129 0 %tmp.128;
+        %tmp.131 = lgetv %latitude.8;
+        symbol [ latitude %tmp.131 62 38 46 ];
+        %tmp.132 = dup %tmp.130;
+        %tmp.133 = aputv %tmp.132 1 %tmp.131;
+        ret %tmp.133;
+_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_34_37_63_4_stop:
+    }
+    [ @file = "/Users/zoltanstrebely/SituationalAware/source/LunarService.mc"; @line = 68; @symbol_functiondef = [getPhase,68,13,21]; @symbol_param<0> = [moment,68,22,28]; ]
+    function getPhase(moment) {
+_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_68_30_87_4_start:
+[ "/Users/zoltanstrebely/SituationalAware/source/LunarService.mc" 70 8 ]
+        [ "_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_68_30_87_4_start" "_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_68_30_87_4_stop" ]
+        %d.1 = local;
+        symbol [ d %d.1 70 12 13 ];
+        %tmp.1 = self;
+        symbol [ getDays %tmp.2 70 16 23 ];
+        %tmp.2 = getv function %tmp.1 :getDays;
+        %tmp.3 = lgetv %moment;
+        symbol [ moment %tmp.3 70 24 30 ];
+        %tmp.4 = invoke %tmp.1 %tmp.2(%tmp.3);
+        lputv %d.1 %tmp.4;
+        symbol [ d %d.1 70 12 13 ];
+[ "/Users/zoltanstrebely/SituationalAware/source/LunarService.mc" 72 8 ]
+        [ "_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_68_30_87_4_start" "_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_68_30_87_4_stop" ]
+        %moon.2 = local;
+        symbol [ moon %moon.2 72 12 16 ];
+        %tmp.5 = self;
+        symbol [ getMoonPosition %tmp.6 72 19 34 ];
+        %tmp.6 = getv function %tmp.5 :getMoonPosition;
+        %tmp.7 = lgetv %moment;
+        symbol [ moment %tmp.7 72 35 41 ];
+        %tmp.8 = invoke %tmp.5 %tmp.6(%tmp.7);
+        lputv %moon.2 %tmp.8;
+        symbol [ moon %moon.2 72 12 16 ];
+[ "/Users/zoltanstrebely/SituationalAware/source/LunarService.mc" 74 8 ]
+        [ "_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_68_30_87_4_start" "_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_68_30_87_4_stop" ]
+        %g.3 = local;
+        symbol [ g %g.3 74 12 13 ];
+        %tmp.9 = self;
+        symbol [ normalize %tmp.10 74 16 25 ];
+        %tmp.10 = getv function %tmp.9 :normalize;
+        %tmp.11 = 357.529;
+        %tmp.12 = 0.98560028;
+        %tmp.13 = lgetv %d.1;
+        symbol [ d %tmp.13 75 35 36 ];
+        %tmp.14 = mul %tmp.12 %tmp.13;
+        %tmp.15 = add %tmp.11 %tmp.14;
+        %tmp.16 = invoke %tmp.9 %tmp.10(%tmp.15);
+        lputv %g.3 %tmp.16;
+        symbol [ g %g.3 74 12 13 ];
+[ "/Users/zoltanstrebely/SituationalAware/source/LunarService.mc" 78 8 ]
+        [ "_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_68_30_87_4_start" "_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_68_30_87_4_stop" ]
+        %sunLongitude.4 = local;
+        symbol [ sunLongitude %sunLongitude.4 78 12 24 ];
+        %tmp.17 = self;
+        symbol [ normalize %tmp.18 78 27 36 ];
+        %tmp.18 = getv function %tmp.17 :normalize;
+        %tmp.19 = 280.459;
+        %tmp.20 = 0.98564736;
+        %tmp.21 = lgetv %d.1;
+        symbol [ d %tmp.21 79 35 36 ];
+        %tmp.22 = mul %tmp.20 %tmp.21;
+        %tmp.23 = add %tmp.19 %tmp.22;
+        %tmp.24 = 1.915;
+        %tmp.25 = self;
+        symbol [ sinDeg %tmp.26 80 22 28 ];
+        %tmp.26 = getv function %tmp.25 :sinDeg;
+        %tmp.27 = lgetv %g.3;
+        symbol [ g %tmp.27 80 29 30 ];
+        %tmp.28 = invoke %tmp.25 %tmp.26(%tmp.27);
+        %tmp.29 = mul %tmp.24 %tmp.28;
+        %tmp.30 = add %tmp.23 %tmp.29;
+        %tmp.31 = 0.020;
+        %tmp.32 = self;
+        symbol [ sinDeg %tmp.33 81 22 28 ];
+        %tmp.33 = getv function %tmp.32 :sinDeg;
+        %tmp.34 = 2;
+        %tmp.35 = lgetv %g.3;
+        symbol [ g %tmp.35 81 33 34 ];
+        %tmp.36 = mul %tmp.34 %tmp.35;
+        %tmp.37 = invoke %tmp.32 %tmp.33(%tmp.36);
+        %tmp.38 = mul %tmp.31 %tmp.37;
+        %tmp.39 = add %tmp.30 %tmp.38;
+        %tmp.40 = invoke %tmp.17 %tmp.18(%tmp.39);
+        lputv %sunLongitude.4 %tmp.40;
+        symbol [ sunLongitude %sunLongitude.4 78 12 24 ];
+[ "/Users/zoltanstrebely/SituationalAware/source/LunarService.mc" 84 8 ]
+        %tmp.41 = self;
+        symbol [ normalize %tmp.42 84 15 24 ];
+        %tmp.42 = getv function %tmp.41 :normalize;
+        %tmp.43 = lgetv %moon.2;
+        symbol [ moon %tmp.43 85 12 16 ];
+        %tmp.44 = 0;
+        %tmp.45 = agetv %tmp.43 %tmp.44;
+        %tmp.46 = lgetv %sunLongitude.4;
+        symbol [ sunLongitude %tmp.46 85 22 34 ];
+        %tmp.47 = sub %tmp.45 %tmp.46;
+        %tmp.48 = invoke %tmp.41 %tmp.42(%tmp.47);
+        %tmp.49 = 360.0;
+        %tmp.50 = div %tmp.48 %tmp.49;
+        ret %tmp.50;
+_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_68_30_87_4_stop:
+    }
+    [ @file = "/Users/zoltanstrebely/SituationalAware/source/LunarService.mc"; @line = 89; @symbol_functiondef = [getIllumination,89,13,28]; @symbol_param<0> = [phase,89,29,34]; ]
+    function getIllumination(phase) {
+_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_89_36_94_4_start:
+[ "/Users/zoltanstrebely/SituationalAware/source/LunarService.mc" 91 8 ]
+        %tmp.1 = 1.0;
+        symbol [ Math %tmp.2 92 18 22 ];
+        %tmp.2 = getm $.Toybox.Math;
+        symbol [ cos %tmp.3 92 23 26 ];
+        %tmp.3 = getv function %tmp.2 :cos;
+        %tmp.4 = 2.0;
+        symbol [ Math %tmp.5 92 33 37 ];
+        %tmp.5 = getm $.Toybox.Math;
+        symbol [ PI %tmp.6 92 38 40 ];
+        %tmp.6 = getv %tmp.5 :PI;
+        %tmp.7 = mul %tmp.4 %tmp.6;
+        %tmp.8 = lgetv %phase;
+        symbol [ phase %tmp.8 92 43 48 ];
+        %tmp.9 = mul %tmp.7 %tmp.8;
+        %tmp.10 = invoke %tmp.2 %tmp.3(%tmp.9);
+        %tmp.11 = sub %tmp.1 %tmp.10;
+        %tmp.12 = 2.0;
+        %tmp.13 = div %tmp.11 %tmp.12;
+        ret %tmp.13;
+_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_89_36_94_4_stop:
+    }
+    [ @file = "/Users/zoltanstrebely/SituationalAware/source/LunarService.mc"; @line = 97; @symbol_functiondef = [getAltitude,97,13,24]; @symbol_param<0> = [moment,97,25,31]; @symbol_param<1> = [latitude,97,33,41]; @symbol_param<2> = [longitude,97,43,52]; ]
+    function getAltitude(moment, latitude, longitude) {
+_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_97_54_135_4_start:
+[ "/Users/zoltanstrebely/SituationalAware/source/LunarService.mc" 99 8 ]
+        [ "_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_97_54_135_4_start" "_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_97_54_135_4_stop" ]
+        %d.1 = local;
+        symbol [ d %d.1 99 12 13 ];
+        %tmp.1 = self;
+        symbol [ getDays %tmp.2 99 16 23 ];
+        %tmp.2 = getv function %tmp.1 :getDays;
+        %tmp.3 = lgetv %moment;
+        symbol [ moment %tmp.3 99 24 30 ];
+        %tmp.4 = invoke %tmp.1 %tmp.2(%tmp.3);
+        lputv %d.1 %tmp.4;
+        symbol [ d %d.1 99 12 13 ];
+[ "/Users/zoltanstrebely/SituationalAware/source/LunarService.mc" 100 8 ]
+        [ "_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_97_54_135_4_start" "_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_97_54_135_4_stop" ]
+        %moon.2 = local;
+        symbol [ moon %moon.2 100 12 16 ];
+        %tmp.5 = self;
+        symbol [ getMoonPosition %tmp.6 100 19 34 ];
+        %tmp.6 = getv function %tmp.5 :getMoonPosition;
+        %tmp.7 = lgetv %moment;
+        symbol [ moment %tmp.7 100 35 41 ];
+        %tmp.8 = invoke %tmp.5 %tmp.6(%tmp.7);
+        lputv %moon.2 %tmp.8;
+        symbol [ moon %moon.2 100 12 16 ];
+[ "/Users/zoltanstrebely/SituationalAware/source/LunarService.mc" 102 8 ]
+        [ "_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_97_54_135_4_start" "_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_97_54_135_4_stop" ]
+        %lambda.3 = local;
+        symbol [ lambda %lambda.3 102 12 18 ];
+        %tmp.9 = self;
+        symbol [ radians %tmp.10 102 21 28 ];
+        %tmp.10 = getv function %tmp.9 :radians;
+        %tmp.11 = lgetv %moon.2;
+        symbol [ moon %tmp.11 102 29 33 ];
+        %tmp.12 = 0;
+        %tmp.13 = agetv %tmp.11 %tmp.12;
+        %tmp.14 = invoke %tmp.9 %tmp.10(%tmp.13);
+        lputv %lambda.3 %tmp.14;
+        symbol [ lambda %lambda.3 102 12 18 ];
+[ "/Users/zoltanstrebely/SituationalAware/source/LunarService.mc" 103 8 ]
+        [ "_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_97_54_135_4_start" "_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_97_54_135_4_stop" ]
+        %beta.4 = local;
+        symbol [ beta %beta.4 103 12 16 ];
+        %tmp.15 = self;
+        symbol [ radians %tmp.16 103 19 26 ];
+        %tmp.16 = getv function %tmp.15 :radians;
+        %tmp.17 = lgetv %moon.2;
+        symbol [ moon %tmp.17 103 27 31 ];
+        %tmp.18 = 1;
+        %tmp.19 = agetv %tmp.17 %tmp.18;
+        %tmp.20 = invoke %tmp.15 %tmp.16(%tmp.19);
+        lputv %beta.4 %tmp.20;
+        symbol [ beta %beta.4 103 12 16 ];
+[ "/Users/zoltanstrebely/SituationalAware/source/LunarService.mc" 104 8 ]
+        [ "_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_97_54_135_4_start" "_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_97_54_135_4_stop" ]
+        %epsilon.5 = local;
+        symbol [ epsilon %epsilon.5 104 12 19 ];
+        %tmp.21 = self;
+        symbol [ radians %tmp.22 104 22 29 ];
+        %tmp.22 = getv function %tmp.21 :radians;
+        %tmp.23 = 23.4393;
+        %tmp.24 = invoke %tmp.21 %tmp.22(%tmp.23);
+        lputv %epsilon.5 %tmp.24;
+        symbol [ epsilon %epsilon.5 104 12 19 ];
+[ "/Users/zoltanstrebely/SituationalAware/source/LunarService.mc" 106 8 ]
+        [ "_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_97_54_135_4_start" "_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_97_54_135_4_stop" ]
+        %x.6 = local;
+        symbol [ x %x.6 106 12 13 ];
+        symbol [ Math %tmp.25 106 16 20 ];
+        %tmp.25 = getm $.Toybox.Math;
+        symbol [ cos %tmp.26 106 21 24 ];
+        %tmp.26 = getv function %tmp.25 :cos;
+        %tmp.27 = lgetv %beta.4;
+        symbol [ beta %tmp.27 106 25 29 ];
+        %tmp.28 = invoke %tmp.25 %tmp.26(%tmp.27);
+        symbol [ Math %tmp.29 106 33 37 ];
+        %tmp.29 = getm $.Toybox.Math;
+        symbol [ cos %tmp.30 106 38 41 ];
+        %tmp.30 = getv function %tmp.29 :cos;
+        %tmp.31 = lgetv %lambda.3;
+        symbol [ lambda %tmp.31 106 42 48 ];
+        %tmp.32 = invoke %tmp.29 %tmp.30(%tmp.31);
+        %tmp.33 = mul %tmp.28 %tmp.32;
+        lputv %x.6 %tmp.33;
+        symbol [ x %x.6 106 12 13 ];
+[ "/Users/zoltanstrebely/SituationalAware/source/LunarService.mc" 108 8 ]
+        [ "_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_97_54_135_4_start" "_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_97_54_135_4_stop" ]
+        %y.7 = local;
+        symbol [ y %y.7 108 12 13 ];
+        symbol [ Math %tmp.34 108 16 20 ];
+        %tmp.34 = getm $.Toybox.Math;
+        symbol [ cos %tmp.35 108 21 24 ];
+        %tmp.35 = getv function %tmp.34 :cos;
+        %tmp.36 = lgetv %beta.4;
+        symbol [ beta %tmp.36 108 25 29 ];
+        %tmp.37 = invoke %tmp.34 %tmp.35(%tmp.36);
+        symbol [ Math %tmp.38 108 33 37 ];
+        %tmp.38 = getm $.Toybox.Math;
+        symbol [ sin %tmp.39 108 38 41 ];
+        %tmp.39 = getv function %tmp.38 :sin;
+        %tmp.40 = lgetv %lambda.3;
+        symbol [ lambda %tmp.40 108 42 48 ];
+        %tmp.41 = invoke %tmp.38 %tmp.39(%tmp.40);
+        %tmp.42 = mul %tmp.37 %tmp.41;
+        symbol [ Math %tmp.43 109 14 18 ];
+        %tmp.43 = getm $.Toybox.Math;
+        symbol [ cos %tmp.44 109 19 22 ];
+        %tmp.44 = getv function %tmp.43 :cos;
+        %tmp.45 = lgetv %epsilon.5;
+        symbol [ epsilon %tmp.45 109 23 30 ];
+        %tmp.46 = invoke %tmp.43 %tmp.44(%tmp.45);
+        %tmp.47 = mul %tmp.42 %tmp.46;
+        symbol [ Math %tmp.48 110 14 18 ];
+        %tmp.48 = getm $.Toybox.Math;
+        symbol [ sin %tmp.49 110 19 22 ];
+        %tmp.49 = getv function %tmp.48 :sin;
+        %tmp.50 = lgetv %beta.4;
+        symbol [ beta %tmp.50 110 23 27 ];
+        %tmp.51 = invoke %tmp.48 %tmp.49(%tmp.50);
+        symbol [ Math %tmp.52 110 31 35 ];
+        %tmp.52 = getm $.Toybox.Math;
+        symbol [ sin %tmp.53 110 36 39 ];
+        %tmp.53 = getv function %tmp.52 :sin;
+        %tmp.54 = lgetv %epsilon.5;
+        symbol [ epsilon %tmp.54 110 40 47 ];
+        %tmp.55 = invoke %tmp.52 %tmp.53(%tmp.54);
+        %tmp.56 = mul %tmp.51 %tmp.55;
+        %tmp.57 = sub %tmp.47 %tmp.56;
+        lputv %y.7 %tmp.57;
+        symbol [ y %y.7 108 12 13 ];
+[ "/Users/zoltanstrebely/SituationalAware/source/LunarService.mc" 112 8 ]
+        [ "_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_97_54_135_4_start" "_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_97_54_135_4_stop" ]
+        %z.8 = local;
+        symbol [ z %z.8 112 12 13 ];
+        symbol [ Math %tmp.58 112 16 20 ];
+        %tmp.58 = getm $.Toybox.Math;
+        symbol [ cos %tmp.59 112 21 24 ];
+        %tmp.59 = getv function %tmp.58 :cos;
+        %tmp.60 = lgetv %beta.4;
+        symbol [ beta %tmp.60 112 25 29 ];
+        %tmp.61 = invoke %tmp.58 %tmp.59(%tmp.60);
+        symbol [ Math %tmp.62 112 33 37 ];
+        %tmp.62 = getm $.Toybox.Math;
+        symbol [ sin %tmp.63 112 38 41 ];
+        %tmp.63 = getv function %tmp.62 :sin;
+        %tmp.64 = lgetv %lambda.3;
+        symbol [ lambda %tmp.64 112 42 48 ];
+        %tmp.65 = invoke %tmp.62 %tmp.63(%tmp.64);
+        %tmp.66 = mul %tmp.61 %tmp.65;
+        symbol [ Math %tmp.67 113 14 18 ];
+        %tmp.67 = getm $.Toybox.Math;
+        symbol [ sin %tmp.68 113 19 22 ];
+        %tmp.68 = getv function %tmp.67 :sin;
+        %tmp.69 = lgetv %epsilon.5;
+        symbol [ epsilon %tmp.69 113 23 30 ];
+        %tmp.70 = invoke %tmp.67 %tmp.68(%tmp.69);
+        %tmp.71 = mul %tmp.66 %tmp.70;
+        symbol [ Math %tmp.72 114 14 18 ];
+        %tmp.72 = getm $.Toybox.Math;
+        symbol [ sin %tmp.73 114 19 22 ];
+        %tmp.73 = getv function %tmp.72 :sin;
+        %tmp.74 = lgetv %beta.4;
+        symbol [ beta %tmp.74 114 23 27 ];
+        %tmp.75 = invoke %tmp.72 %tmp.73(%tmp.74);
+        symbol [ Math %tmp.76 114 31 35 ];
+        %tmp.76 = getm $.Toybox.Math;
+        symbol [ cos %tmp.77 114 36 39 ];
+        %tmp.77 = getv function %tmp.76 :cos;
+        %tmp.78 = lgetv %epsilon.5;
+        symbol [ epsilon %tmp.78 114 40 47 ];
+        %tmp.79 = invoke %tmp.76 %tmp.77(%tmp.78);
+        %tmp.80 = mul %tmp.75 %tmp.79;
+        %tmp.81 = add %tmp.71 %tmp.80;
+        lputv %z.8 %tmp.81;
+        symbol [ z %z.8 112 12 13 ];
+[ "/Users/zoltanstrebely/SituationalAware/source/LunarService.mc" 116 8 ]
+        [ "_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_97_54_135_4_start" "_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_97_54_135_4_stop" ]
+        %ra.9 = local;
+        symbol [ ra %ra.9 116 12 14 ];
+        symbol [ Math %tmp.82 116 17 21 ];
+        %tmp.82 = getm $.Toybox.Math;
+        symbol [ atan2 %tmp.83 116 22 27 ];
+        %tmp.83 = getv function %tmp.82 :atan2;
+        %tmp.84 = lgetv %y.7;
+        symbol [ y %tmp.84 116 28 29 ];
+        %tmp.85 = lgetv %x.6;
+        symbol [ x %tmp.85 116 31 32 ];
+        %tmp.86 = invoke %tmp.82 %tmp.83(%tmp.84, %tmp.85);
+        lputv %ra.9 %tmp.86;
+        symbol [ ra %ra.9 116 12 14 ];
+[ "/Users/zoltanstrebely/SituationalAware/source/LunarService.mc" 117 8 ]
+        [ "_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_97_54_135_4_start" "_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_97_54_135_4_stop" ]
+        %dec.10 = local;
+        symbol [ dec %dec.10 117 12 15 ];
+        symbol [ Math %tmp.87 117 18 22 ];
+        %tmp.87 = getm $.Toybox.Math;
+        symbol [ asin %tmp.88 117 23 27 ];
+        %tmp.88 = getv function %tmp.87 :asin;
+        %tmp.89 = lgetv %z.8;
+        symbol [ z %tmp.89 117 28 29 ];
+        %tmp.90 = invoke %tmp.87 %tmp.88(%tmp.89);
+        lputv %dec.10 %tmp.90;
+        symbol [ dec %dec.10 117 12 15 ];
+[ "/Users/zoltanstrebely/SituationalAware/source/LunarService.mc" 119 8 ]
+        [ "_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_97_54_135_4_start" "_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_97_54_135_4_stop" ]
+        %sidereal.11 = local;
+        symbol [ sidereal %sidereal.11 119 12 20 ];
+        %tmp.91 = self;
+        symbol [ normalize %tmp.92 119 23 32 ];
+        %tmp.92 = getv function %tmp.91 :normalize;
+        %tmp.93 = 280.46061837;
+        %tmp.94 = 360.98564736629;
+        %tmp.95 = lgetv %d.1;
+        symbol [ d %tmp.95 121 32 33 ];
+        %tmp.96 = mul %tmp.94 %tmp.95;
+        %tmp.97 = add %tmp.93 %tmp.96;
+        %tmp.98 = lgetv %longitude;
+        symbol [ longitude %tmp.98 122 14 23 ];
+        %tmp.99 = add %tmp.97 %tmp.98;
+        %tmp.100 = invoke %tmp.91 %tmp.92(%tmp.99);
+        lputv %sidereal.11 %tmp.100;
+        symbol [ sidereal %sidereal.11 119 12 20 ];
+[ "/Users/zoltanstrebely/SituationalAware/source/LunarService.mc" 125 8 ]
+        [ "_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_97_54_135_4_start" "_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_97_54_135_4_stop" ]
+        %hourAngle.12 = local;
+        symbol [ hourAngle %hourAngle.12 125 12 21 ];
+        %tmp.101 = self;
+        symbol [ radians %tmp.102 125 24 31 ];
+        %tmp.102 = getv function %tmp.101 :radians;
+        %tmp.103 = lgetv %sidereal.11;
+        symbol [ sidereal %tmp.103 125 32 40 ];
+        %tmp.104 = invoke %tmp.101 %tmp.102(%tmp.103);
+        %tmp.105 = lgetv %ra.9;
+        symbol [ ra %tmp.105 125 44 46 ];
+        %tmp.106 = sub %tmp.104 %tmp.105;
+        lputv %hourAngle.12 %tmp.106;
+        symbol [ hourAngle %hourAngle.12 125 12 21 ];
+[ "/Users/zoltanstrebely/SituationalAware/source/LunarService.mc" 126 8 ]
+        [ "_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_97_54_135_4_start" "_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_97_54_135_4_stop" ]
+        %lat.13 = local;
+        symbol [ lat %lat.13 126 12 15 ];
+        %tmp.107 = self;
+        symbol [ radians %tmp.108 126 18 25 ];
+        %tmp.108 = getv function %tmp.107 :radians;
+        %tmp.109 = lgetv %latitude;
+        symbol [ latitude %tmp.109 126 26 34 ];
+        %tmp.110 = invoke %tmp.107 %tmp.108(%tmp.109);
+        lputv %lat.13 %tmp.110;
+        symbol [ lat %lat.13 126 12 15 ];
+[ "/Users/zoltanstrebely/SituationalAware/source/LunarService.mc" 128 8 ]
+        [ "_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_97_54_135_4_start" "_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_97_54_135_4_stop" ]
+        %altitude.14 = local;
+        symbol [ altitude %altitude.14 128 12 20 ];
+        symbol [ Math %tmp.111 128 23 27 ];
+        %tmp.111 = getm $.Toybox.Math;
+        symbol [ asin %tmp.112 128 28 32 ];
+        %tmp.112 = getv function %tmp.111 :asin;
+        symbol [ Math %tmp.113 129 12 16 ];
+        %tmp.113 = getm $.Toybox.Math;
+        symbol [ sin %tmp.114 129 17 20 ];
+        %tmp.114 = getv function %tmp.113 :sin;
+        %tmp.115 = lgetv %lat.13;
+        symbol [ lat %tmp.115 129 21 24 ];
+        %tmp.116 = invoke %tmp.113 %tmp.114(%tmp.115);
+        symbol [ Math %tmp.117 129 28 32 ];
+        %tmp.117 = getm $.Toybox.Math;
+        symbol [ sin %tmp.118 129 33 36 ];
+        %tmp.118 = getv function %tmp.117 :sin;
+        %tmp.119 = lgetv %dec.10;
+        symbol [ dec %tmp.119 129 37 40 ];
+        %tmp.120 = invoke %tmp.117 %tmp.118(%tmp.119);
+        %tmp.121 = mul %tmp.116 %tmp.120;
+        symbol [ Math %tmp.122 130 14 18 ];
+        %tmp.122 = getm $.Toybox.Math;
+        symbol [ cos %tmp.123 130 19 22 ];
+        %tmp.123 = getv function %tmp.122 :cos;
+        %tmp.124 = lgetv %lat.13;
+        symbol [ lat %tmp.124 130 23 26 ];
+        %tmp.125 = invoke %tmp.122 %tmp.123(%tmp.124);
+        symbol [ Math %tmp.126 130 30 34 ];
+        %tmp.126 = getm $.Toybox.Math;
+        symbol [ cos %tmp.127 130 35 38 ];
+        %tmp.127 = getv function %tmp.126 :cos;
+        %tmp.128 = lgetv %dec.10;
+        symbol [ dec %tmp.128 130 39 42 ];
+        %tmp.129 = invoke %tmp.126 %tmp.127(%tmp.128);
+        %tmp.130 = mul %tmp.125 %tmp.129;
+        symbol [ Math %tmp.131 131 14 18 ];
+        %tmp.131 = getm $.Toybox.Math;
+        symbol [ cos %tmp.132 131 19 22 ];
+        %tmp.132 = getv function %tmp.131 :cos;
+        %tmp.133 = lgetv %hourAngle.12;
+        symbol [ hourAngle %tmp.133 131 23 32 ];
+        %tmp.134 = invoke %tmp.131 %tmp.132(%tmp.133);
+        %tmp.135 = mul %tmp.130 %tmp.134;
+        %tmp.136 = add %tmp.121 %tmp.135;
+        %tmp.137 = invoke %tmp.111 %tmp.112(%tmp.136);
+        lputv %altitude.14 %tmp.137;
+        symbol [ altitude %altitude.14 128 12 20 ];
+[ "/Users/zoltanstrebely/SituationalAware/source/LunarService.mc" 134 8 ]
+        %tmp.138 = lgetv %altitude.14;
+        symbol [ altitude %tmp.138 134 15 23 ];
+        %tmp.139 = 180.0;
+        %tmp.140 = mul %tmp.138 %tmp.139;
+        symbol [ Math %tmp.141 134 34 38 ];
+        %tmp.141 = getm $.Toybox.Math;
+        symbol [ PI %tmp.142 134 39 41 ];
+        %tmp.142 = getv %tmp.141 :PI;
+        %tmp.143 = div %tmp.140 %tmp.142;
+        ret %tmp.143;
+_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_97_54_135_4_stop:
+    }
+    [ @file = "/Users/zoltanstrebely/SituationalAware/source/LunarService.mc"; @line = 138; @symbol_functiondef = [getRiseSet,138,13,23]; @symbol_param<0> = [location,138,24,32]; @symbol_param<1> = [now,138,34,37]; ]
+    function getRiseSet(location, now) {
+_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_138_39_206_4_start:
+[ "/Users/zoltanstrebely/SituationalAware/source/LunarService.mc" 140 8 ]
+        [ "_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_138_39_206_4_start" "_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_138_39_206_4_stop" ]
+        %coordinates.1 = local;
+        symbol [ coordinates %coordinates.1 140 12 23 ];
+        %tmp.1 = lgetv %location;
+        symbol [ location %tmp.1 140 26 34 ];
+        symbol [ toDegrees %tmp.2 140 35 44 ];
+        %tmp.2 = getv function %tmp.1 :toDegrees;
+        %tmp.3 = invoke %tmp.1 %tmp.2();
+        lputv %coordinates.1 %tmp.3;
+        symbol [ coordinates %coordinates.1 140 12 23 ];
+[ "/Users/zoltanstrebely/SituationalAware/source/LunarService.mc" 142 8 ]
+        [ "_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_138_39_206_4_start" "_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_138_39_206_4_stop" ]
+        %latitude.2 = local;
+        symbol [ latitude %latitude.2 142 12 20 ];
+        %tmp.4 = lgetv %coordinates.1;
+        symbol [ coordinates %tmp.4 142 23 34 ];
+        %tmp.5 = 0;
+        %tmp.6 = agetv %tmp.4 %tmp.5;
+        lputv %latitude.2 %tmp.6;
+        symbol [ latitude %latitude.2 142 12 20 ];
+[ "/Users/zoltanstrebely/SituationalAware/source/LunarService.mc" 144 8 ]
+        [ "_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_138_39_206_4_start" "_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_138_39_206_4_stop" ]
+        %longitude.3 = local;
+        symbol [ longitude %longitude.3 144 12 21 ];
+        %tmp.7 = lgetv %coordinates.1;
+        symbol [ coordinates %tmp.7 144 24 35 ];
+        %tmp.8 = 1;
+        %tmp.9 = agetv %tmp.7 %tmp.8;
+        lputv %longitude.3 %tmp.9;
+        symbol [ longitude %longitude.3 144 12 21 ];
+[ "/Users/zoltanstrebely/SituationalAware/source/LunarService.mc" 146 8 ]
+        [ "_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_138_39_206_4_start" "_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_138_39_206_4_stop" ]
+        %date.4 = local;
+        symbol [ date %date.4 146 12 16 ];
+        symbol [ Gregorian %tmp.10 146 19 28 ];
+        %tmp.10 = getm $.Toybox.Time.Gregorian;
+        symbol [ info %tmp.11 146 29 33 ];
+        %tmp.11 = getv function %tmp.10 :info;
+        %tmp.12 = lgetv %now;
+        symbol [ now %tmp.12 147 12 15 ];
+        symbol [ Time %tmp.13 147 17 21 ];
+        %tmp.13 = getm $.Toybox.Time;
+        symbol [ FORMAT_SHORT %tmp.14 147 22 34 ];
+        %tmp.14 = getv %tmp.13 :FORMAT_SHORT;
+        %tmp.15 = invoke %tmp.10 %tmp.11(%tmp.12, %tmp.14);
+        lputv %date.4 %tmp.15;
+        symbol [ date %date.4 146 12 16 ];
+[ "/Users/zoltanstrebely/SituationalAware/source/LunarService.mc" 150 8 ]
+        [ "_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_138_39_206_4_start" "_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_138_39_206_4_stop" ]
+        %elapsed.5 = local;
+        symbol [ elapsed %elapsed.5 150 12 19 ];
+        %tmp.16 = lgetv %date.4;
+        symbol [ date %tmp.16 151 14 18 ];
+        symbol [ hour %tmp.17 151 19 23 ];
+        %tmp.17 = getv %tmp.16 :hour;
+        %tmp.18 = 3600;
+        %tmp.19 = mul %tmp.17 %tmp.18;
+        %tmp.20 = lgetv %date.4;
+        symbol [ date %tmp.20 152 14 18 ];
+        symbol [ min %tmp.21 152 19 22 ];
+        %tmp.21 = getv %tmp.20 :min;
+        %tmp.22 = 60;
+        %tmp.23 = mul %tmp.21 %tmp.22;
+        %tmp.24 = add %tmp.19 %tmp.23;
+        %tmp.25 = lgetv %date.4;
+        symbol [ date %tmp.25 153 14 18 ];
+        symbol [ sec %tmp.26 153 19 22 ];
+        %tmp.26 = getv %tmp.25 :sec;
+        %tmp.27 = add %tmp.24 %tmp.26;
+        lputv %elapsed.5 %tmp.27;
+        symbol [ elapsed %elapsed.5 150 12 19 ];
+[ "/Users/zoltanstrebely/SituationalAware/source/LunarService.mc" 155 8 ]
+        [ "_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_138_39_206_4_start" "_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_138_39_206_4_stop" ]
+        %midnight.6 = local;
+        symbol [ midnight %midnight.6 155 12 20 ];
+        %tmp.28 = lgetv %now;
+        symbol [ now %tmp.28 155 23 26 ];
+        symbol [ subtract %tmp.29 155 27 35 ];
+        %tmp.29 = getv function %tmp.28 :subtract;
+        symbol [ Time %tmp.32 156 16 20 ];
+        %tmp.32 = getm $.Toybox.Time;
+        symbol [ Duration %tmp.33 156 21 29 ];
+        %tmp.33 = getv function ? %tmp.32 :Duration;
+        %tmp.34 = lgetv %elapsed.5;
+        symbol [ elapsed %tmp.34 156 30 37 ];
+        %tmp.30 = newc %tmp.33 (%tmp.34);
+        %tmp.35 = invoke %tmp.28 %tmp.29(%tmp.30);
+        lputv %midnight.6 %tmp.35;
+        symbol [ midnight %midnight.6 155 12 20 ];
+[ "/Users/zoltanstrebely/SituationalAware/source/LunarService.mc" 159 8 ]
+        [ "_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_138_39_206_4_start" "_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_138_39_206_4_stop" ]
+        %moonrise.7 = local;
+        symbol [ moonrise %moonrise.7 159 12 20 ];
+        %tmp.36 = null;
+        lputv %moonrise.7 %tmp.36;
+        symbol [ moonrise %moonrise.7 159 12 20 ];
+[ "/Users/zoltanstrebely/SituationalAware/source/LunarService.mc" 160 8 ]
+        [ "_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_138_39_206_4_start" "_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_138_39_206_4_stop" ]
+        %moonset.8 = local;
+        symbol [ moonset %moonset.8 160 12 19 ];
+        %tmp.37 = null;
+        lputv %moonset.8 %tmp.37;
+        symbol [ moonset %moonset.8 160 12 19 ];
+[ "/Users/zoltanstrebely/SituationalAware/source/LunarService.mc" 162 8 ]
+        [ "_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_138_39_206_4_start" "_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_138_39_206_4_stop" ]
+        %previous.9 = local;
+        symbol [ previous %previous.9 162 12 20 ];
+        %tmp.38 = self;
+        symbol [ getAltitude %tmp.39 162 23 34 ];
+        %tmp.39 = getv function %tmp.38 :getAltitude;
+        %tmp.40 = lgetv %midnight.6;
+        symbol [ midnight %tmp.40 163 12 20 ];
+        %tmp.41 = lgetv %latitude.2;
+        symbol [ latitude %tmp.41 163 22 30 ];
+        %tmp.42 = lgetv %longitude.3;
+        symbol [ longitude %tmp.42 163 32 41 ];
+        %tmp.43 = invoke %tmp.38 %tmp.39(%tmp.40, %tmp.41, %tmp.42);
+        %tmp.44 = 0.125;
+        %tmp.45 = sub %tmp.43 %tmp.44;
+        lputv %previous.9 %tmp.45;
+        symbol [ previous %previous.9 162 12 20 ];
+[ "/Users/zoltanstrebely/SituationalAware/source/LunarService.mc" 167 8 ]
+        for @_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_167_8_203_8_for_test @_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_167_8_203_8_for_incr @_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_167_8_203_8_for_end;
+_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_167_8_203_8_for_init:
+        [ "_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_167_8_203_8_for_begin" "_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_167_8_203_8_for_end" ]
+        %seconds.10 = local;
+        symbol [ seconds %seconds.10 167 17 24 ];
+        %tmp.46 = 1800;
+        lputv %seconds.10 %tmp.46;
+        symbol [ seconds %seconds.10 167 17 24 ];
+_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_167_8_203_8_for_test:
+        %tmp.47 = lgetv %seconds.10;
+        symbol [ seconds %tmp.47 168 17 24 ];
+        %tmp.48 = 86400;
+        %tmp.49 = lte %tmp.47 %tmp.48;
+        bf %tmp.49 @_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_167_8_203_8_for_end;
+_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_167_8_203_8_for_begin:
+_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_169_34_203_8_start:
+[ "/Users/zoltanstrebely/SituationalAware/source/LunarService.mc" 171 12 ]
+        [ "_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_169_34_203_8_start" "_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_169_34_203_8_stop" ]
+        %moment.11 = local;
+        symbol [ moment %moment.11 171 16 22 ];
+        %tmp.50 = lgetv %midnight.6;
+        symbol [ midnight %tmp.50 171 25 33 ];
+        symbol [ add %tmp.51 171 34 37 ];
+        %tmp.51 = getv function %tmp.50 :add;
+        symbol [ Time %tmp.54 172 20 24 ];
+        %tmp.54 = getm $.Toybox.Time;
+        symbol [ Duration %tmp.55 172 25 33 ];
+        %tmp.55 = getv function ? %tmp.54 :Duration;
+        %tmp.56 = lgetv %seconds.10;
+        symbol [ seconds %tmp.56 172 34 41 ];
+        %tmp.52 = newc %tmp.55 (%tmp.56);
+        %tmp.57 = invoke %tmp.50 %tmp.51(%tmp.52);
+        lputv %moment.11 %tmp.57;
+        symbol [ moment %moment.11 171 16 22 ];
+[ "/Users/zoltanstrebely/SituationalAware/source/LunarService.mc" 175 12 ]
+        [ "_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_169_34_203_8_start" "_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_169_34_203_8_stop" ]
+        %current.12 = local;
+        symbol [ current %current.12 175 16 23 ];
+        %tmp.58 = self;
+        symbol [ getAltitude %tmp.59 175 26 37 ];
+        %tmp.59 = getv function %tmp.58 :getAltitude;
+        %tmp.60 = lgetv %moment.11;
+        symbol [ moment %tmp.60 176 16 22 ];
+        %tmp.61 = lgetv %latitude.2;
+        symbol [ latitude %tmp.61 176 24 32 ];
+        %tmp.62 = lgetv %longitude.3;
+        symbol [ longitude %tmp.62 176 34 43 ];
+        %tmp.63 = invoke %tmp.58 %tmp.59(%tmp.60, %tmp.61, %tmp.62);
+        %tmp.64 = 0.125;
+        %tmp.65 = sub %tmp.63 %tmp.64;
+        lputv %current.12 %tmp.65;
+        symbol [ current %current.12 175 16 23 ];
+[ "/Users/zoltanstrebely/SituationalAware/source/LunarService.mc" 179 12 ]
+_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_179_12_200_12_if_stmt:
+_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_179_16_180_45_begin:
+_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_179_17_179_44_begin:
+        %tmp.66 = lgetv %previous.9;
+        symbol [ previous %tmp.66 179 17 25 ];
+        %tmp.67 = 0;
+        %tmp.68 = lt %tmp.66 %tmp.67;
+        bf %tmp.68 @_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_180_16_180_45_false;
+_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_179_33_179_44_true:
+        %tmp.69 = lgetv %current.12;
+        symbol [ current %tmp.69 179 33 40 ];
+        %tmp.70 = 0;
+        %tmp.71 = gte %tmp.69 %tmp.70;
+        push %tmp.71;
+_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_179_33_179_44_end:
+        %tmp.72 = phi [%tmp.68 @_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_179_17_179_44_begin] [%tmp.71 @_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_179_33_179_44_true] [%tmp.72 @_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_179_33_179_44_end];
+        bt %tmp.72 @_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_179_12_200_12_if_true;
+_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_180_16_180_45_false:
+_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_180_17_180_44_begin:
+        %tmp.73 = lgetv %previous.9;
+        symbol [ previous %tmp.73 180 17 25 ];
+        %tmp.74 = 0;
+        %tmp.75 = gte %tmp.73 %tmp.74;
+        bf %tmp.75 @_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_179_12_200_12_if_end;
+_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_180_34_180_44_true:
+        %tmp.76 = lgetv %current.12;
+        symbol [ current %tmp.76 180 34 41 ];
+        %tmp.77 = 0;
+        %tmp.78 = lt %tmp.76 %tmp.77;
+        push %tmp.78;
+_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_180_34_180_44_end:
+        %tmp.79 = phi [%tmp.75 @_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_180_17_180_44_begin] [%tmp.78 @_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_180_34_180_44_true] [%tmp.79 @_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_180_34_180_44_end];
+        push %tmp.79;
+_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_180_16_180_45_end:
+        %tmp.80 = phi [%tmp.72 @_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_179_16_180_45_begin] [%tmp.79 @_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_180_16_180_45_false] [%tmp.80 @_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_180_16_180_45_end];
+        bf %tmp.80 @_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_179_12_200_12_if_end;
+_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_179_12_200_12_if_true:
+_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_180_48_200_12_start:
+[ "/Users/zoltanstrebely/SituationalAware/source/LunarService.mc" 183 16 ]
+        [ "_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_180_48_200_12_start" "_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_180_48_200_12_stop" ]
+        %fraction.13 = local;
+        symbol [ fraction %fraction.13 183 20 28 ];
+        %tmp.81 = lgetv %previous.9;
+        symbol [ previous %tmp.81 184 21 29 ];
+        %tmp.82 = sub 0 %tmp.81;
+        %tmp.83 = lgetv %current.12;
+        symbol [ current %tmp.83 184 33 40 ];
+        %tmp.84 = lgetv %previous.9;
+        symbol [ previous %tmp.84 184 43 51 ];
+        %tmp.85 = sub %tmp.83 %tmp.84;
+        %tmp.86 = div %tmp.82 %tmp.85;
+        lputv %fraction.13 %tmp.86;
+        symbol [ fraction %fraction.13 183 20 28 ];
+[ "/Users/zoltanstrebely/SituationalAware/source/LunarService.mc" 186 16 ]
+        [ "_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_180_48_200_12_start" "_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_180_48_200_12_stop" ]
+        %crossing.14 = local;
+        symbol [ crossing %crossing.14 186 20 28 ];
+        %tmp.87 = lgetv %seconds.10;
+        symbol [ seconds %tmp.87 187 20 27 ];
+        %tmp.88 = 1800;
+        %tmp.89 = sub %tmp.87 %tmp.88;
+        %tmp.90 = lgetv %fraction.13;
+        symbol [ fraction %tmp.90 187 37 45 ];
+        %tmp.91 = 1800;
+        %tmp.92 = mul %tmp.90 %tmp.91;
+        %tmp.93 = add %tmp.89 %tmp.92;
+        lputv %crossing.14 %tmp.93;
+        symbol [ crossing %crossing.14 186 20 28 ];
+[ "/Users/zoltanstrebely/SituationalAware/source/LunarService.mc" 189 16 ]
+        [ "_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_180_48_200_12_start" "_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_180_48_200_12_stop" ]
+        %eventTime.15 = local;
+        symbol [ eventTime %eventTime.15 189 20 29 ];
+        %tmp.94 = lgetv %midnight.6;
+        symbol [ midnight %tmp.94 189 32 40 ];
+        symbol [ add %tmp.95 189 41 44 ];
+        %tmp.95 = getv function %tmp.94 :add;
+        symbol [ Time %tmp.98 190 24 28 ];
+        %tmp.98 = getm $.Toybox.Time;
+        symbol [ Duration %tmp.99 190 29 37 ];
+        %tmp.99 = getv function ? %tmp.98 :Duration;
+        %tmp.100 = lgetv %crossing.14;
+        symbol [ crossing %tmp.100 191 24 32 ];
+        symbol [ toNumber %tmp.101 191 33 41 ];
+        %tmp.101 = getv function %tmp.100 :toNumber;
+        %tmp.102 = invoke %tmp.100 %tmp.101();
+        %tmp.96 = newc %tmp.99 (%tmp.102);
+        %tmp.103 = invoke %tmp.94 %tmp.95(%tmp.96);
+        lputv %eventTime.15 %tmp.103;
+        symbol [ eventTime %eventTime.15 189 20 29 ];
+[ "/Users/zoltanstrebely/SituationalAware/source/LunarService.mc" 195 16 ]
+_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_195_16_199_16_if_stmt:
+        %tmp.104 = lgetv %previous.9;
+        symbol [ previous %tmp.104 195 20 28 ];
+        %tmp.105 = 0;
+        %tmp.106 = lt %tmp.104 %tmp.105;
+        bf %tmp.106 @_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_195_16_199_16_if_else_false;
+_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_195_16_199_16_if_true:
+_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_195_34_197_16_start:
+[ "/Users/zoltanstrebely/SituationalAware/source/LunarService.mc" 196 20 ]
+        %tmp.107 = lgetv %eventTime.15;
+        symbol [ eventTime %tmp.107 196 31 40 ];
+        lputv %moonrise.7 %tmp.107;
+        symbol [ moonrise %moonrise.7 196 20 28 ];
+_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_195_34_197_16_stop:
+        goto @_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_195_16_199_16_if_end;
+_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_195_16_199_16_if_else_false:
+_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_197_23_199_16_start:
+[ "/Users/zoltanstrebely/SituationalAware/source/LunarService.mc" 198 20 ]
+        %tmp.108 = lgetv %eventTime.15;
+        symbol [ eventTime %tmp.108 198 30 39 ];
+        lputv %moonset.8 %tmp.108;
+        symbol [ moonset %moonset.8 198 20 27 ];
+_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_197_23_199_16_stop:
+_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_195_16_199_16_if_end:
+_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_180_48_200_12_stop:
+        goto @_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_179_12_200_12_if_end;
+_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_179_12_200_12_if_end:
+[ "/Users/zoltanstrebely/SituationalAware/source/LunarService.mc" 202 12 ]
+        %tmp.109 = lgetv %current.12;
+        symbol [ current %tmp.109 202 23 30 ];
+        lputv %previous.9 %tmp.109;
+        symbol [ previous %previous.9 202 12 20 ];
+_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_169_34_203_8_stop:
+_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_167_8_203_8_for_incr:
+[ "/Users/zoltanstrebely/SituationalAware/source/LunarService.mc" 169 ]
+        %tmp.110 = lgetv %seconds.10;
+        symbol [ seconds %tmp.110 169 17 24 ];
+        %tmp.111 = 1800;
+        %tmp.112 = add %tmp.110 %tmp.111;
+        lputv %seconds.10 %tmp.112;
+        symbol [ seconds %seconds.10 169 17 24 ];
+        goto @_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_167_8_203_8_for_test;
+_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_167_8_203_8_for_end:
+[ "/Users/zoltanstrebely/SituationalAware/source/LunarService.mc" 205 8 ]
+        %tmp.113 = newa 2;
+        %tmp.114 = lgetv %moonrise.7;
+        symbol [ moonrise %tmp.114 205 16 24 ];
+        %tmp.115 = dup %tmp.113;
+        %tmp.116 = aputv %tmp.115 0 %tmp.114;
+        %tmp.117 = lgetv %moonset.8;
+        symbol [ moonset %tmp.117 205 26 33 ];
+        %tmp.118 = dup %tmp.116;
+        %tmp.119 = aputv %tmp.118 1 %tmp.117;
+        ret %tmp.119;
+_Users_zoltanstrebely_SituationalAware_source_LunarService_mc_138_39_206_4_stop:
+    }
+}
+[ @file = "/Users/zoltanstrebely/SituationalAware/source/LunarService.mc"; @line = 1; ]
+<init> {
+}

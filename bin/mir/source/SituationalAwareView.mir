@@ -1,0 +1,1600 @@
+[ @file = "/Users/zoltanstrebely/SituationalAware/source/SituationalAwareView.mc"; @line = 2; @symbol_usingdef<0> = [Toybox,2,6,12]; @symbol_usingdef<1> = [Activity,2,13,21]; ]
+using Toybox.Activity;
+[ @file = "/Users/zoltanstrebely/SituationalAware/source/SituationalAwareView.mc"; @line = 3; @symbol_usingdef<0> = [Toybox,3,6,12]; @symbol_usingdef<1> = [Graphics,3,13,21]; ]
+using Toybox.Graphics;
+[ @file = "/Users/zoltanstrebely/SituationalAware/source/SituationalAwareView.mc"; @line = 4; @symbol_usingdef<0> = [Toybox,4,6,12]; @symbol_usingdef<1> = [System,4,13,19]; ]
+using Toybox.System;
+[ @file = "/Users/zoltanstrebely/SituationalAware/source/SituationalAwareView.mc"; @line = 5; @symbol_usingdef<0> = [Toybox,5,6,12]; @symbol_usingdef<1> = [Time,5,13,17]; ]
+using Toybox.Time;
+[ @file = "/Users/zoltanstrebely/SituationalAware/source/SituationalAwareView.mc"; @line = 6; @symbol_usingdef<0> = [Toybox,6,6,12]; @symbol_usingdef<1> = [Time,6,13,17]; @symbol_usingdef<2> = [Gregorian,6,18,27]; ]
+using Toybox.Time.Gregorian;
+[ @file = "/Users/zoltanstrebely/SituationalAware/source/SituationalAwareView.mc"; @line = 7; @symbol_usingdef<0> = [Toybox,7,6,12]; @symbol_usingdef<1> = [WatchUi,7,13,20]; ]
+using Toybox.WatchUi;
+[ @file = "/Users/zoltanstrebely/SituationalAware/source/SituationalAwareView.mc"; @line = 8; @symbol_usingdef<0> = [Toybox,8,6,12]; @symbol_usingdef<1> = [Weather,8,13,20]; ]
+using Toybox.Weather;
+[ @file = "/Users/zoltanstrebely/SituationalAware/source/SituationalAwareView.mc"; @line = 9; @symbol_usingdef<0> = [Toybox,9,6,12]; @symbol_usingdef<1> = [Math,9,13,17]; ]
+using Toybox.Math;
+[ @file = "/Users/zoltanstrebely/SituationalAware/source/SituationalAwareView.mc"; @line = 11; @symbol_enumdef = [DisplayMode,11,5,16]; ]
+enum DisplayMode {
+    [ @file = "/Users/zoltanstrebely/SituationalAware/source/SituationalAwareView.mc"; @line = 12; @position = 4; @symbol_enumdec = [MODE_CLOCK,12,4,14]; ]
+    MODE_CLOCK,
+    [ @file = "/Users/zoltanstrebely/SituationalAware/source/SituationalAwareView.mc"; @line = 13; @position = 4; @symbol_enumdec = [MODE_TWILIGHT,13,4,17]; ]
+    MODE_TWILIGHT,
+    [ @file = "/Users/zoltanstrebely/SituationalAware/source/SituationalAwareView.mc"; @line = 14; @position = 4; @symbol_enumdec = [MODE_SOLAR,14,4,14]; ]
+    MODE_SOLAR
+}
+[ @file = "/Users/zoltanstrebely/SituationalAware/source/SituationalAwareView.mc"; @line = 17; @symbol_classdef = [SituationalAwareView,17,6,26]; @symbol_extends<0> = [WatchUi,17,35,42]; @symbol_extends<1> = [WatchFace,17,43,52]; ]
+class SituationalAwareView extends WatchUi.WatchFace {
+    [ @file = "/Users/zoltanstrebely/SituationalAware/source/SituationalAwareView.mc"; @line = 17; ]
+    <init> {
+[ "/Users/zoltanstrebely/SituationalAware/source/SituationalAwareView.mc" 19 16 ]
+        symbol [ MODE_CLOCK %tmp.2 19 31 41 ];
+        %tmp.2 = getv ? :MODE_CLOCK;
+        putv self :_displayMode %tmp.2;
+    }
+    [ @file = "/Users/zoltanstrebely/SituationalAware/source/SituationalAwareView.mc"; @line = 17; ]
+    static
+    <init> {
+    }
+    [ @file = "/Users/zoltanstrebely/SituationalAware/source/SituationalAwareView.mc"; @line = 19; @position = 16; @symbol_vardef = [_displayMode,19,16,28]; ]
+    private
+    var _displayMode;
+    [ @file = "/Users/zoltanstrebely/SituationalAware/source/SituationalAwareView.mc"; @line = 20; @position = 16; @symbol_vardef = [_width,20,16,22]; ]
+    private
+    var _width = 0;
+    [ @file = "/Users/zoltanstrebely/SituationalAware/source/SituationalAwareView.mc"; @line = 21; @position = 16; @symbol_vardef = [_height,21,16,23]; ]
+    private
+    var _height = 0;
+    [ @file = "/Users/zoltanstrebely/SituationalAware/source/SituationalAwareView.mc"; @line = 23; @position = 16; @symbol_vardef = [_solarService,23,16,29]; ]
+    private
+    var _solarService;
+    [ @file = "/Users/zoltanstrebely/SituationalAware/source/SituationalAwareView.mc"; @line = 24; @position = 16; @symbol_vardef = [_lunarService,24,16,29]; ]
+    private
+    var _lunarService;
+    [ @file = "/Users/zoltanstrebely/SituationalAware/source/SituationalAwareView.mc"; @line = 30; @symbol_functiondef = [initialize,30,13,23]; ]
+    function initialize() as Void {
+_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_30_26_35_4_start:
+[ "/Users/zoltanstrebely/SituationalAware/source/SituationalAwareView.mc" 31 8 ]
+        symbol [ WatchFace %tmp.2 31 8 17 ];
+        %tmp.2 = getv ? :WatchFace;
+        symbol [ initialize %tmp.3 31 18 28 ];
+        %tmp.3 = getv function %tmp.2 :initialize;
+        invoke %tmp.2 %tmp.3();
+[ "/Users/zoltanstrebely/SituationalAware/source/SituationalAwareView.mc" 33 8 ]
+        symbol [ SolarService %tmp.7 33 28 40 ];
+        %tmp.7 = getv ? :SolarService;
+        %tmp.4 = newc %tmp.7 ();
+        symbol [ _solarService ? 33 8 21 ];
+        putv self :_solarService %tmp.4;
+[ "/Users/zoltanstrebely/SituationalAware/source/SituationalAwareView.mc" 34 8 ]
+        symbol [ LunarService %tmp.11 34 28 40 ];
+        %tmp.11 = getv ? :LunarService;
+        %tmp.8 = newc %tmp.11 ();
+        symbol [ _lunarService ? 34 8 21 ];
+        putv self :_lunarService %tmp.8;
+_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_30_26_35_4_stop:
+    }
+    [ @file = "/Users/zoltanstrebely/SituationalAware/source/SituationalAwareView.mc"; @line = 41; @symbol_functiondef = [cycleDisplayMode,41,13,29]; ]
+    function cycleDisplayMode() {
+_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_41_32_45_4_start:
+[ "/Users/zoltanstrebely/SituationalAware/source/SituationalAwareView.mc" 42 8 ]
+        symbol [ _displayMode %tmp.2 42 24 36 ];
+        %tmp.2 = getv ? :_displayMode;
+        %tmp.3 = 1;
+        %tmp.4 = add %tmp.2 %tmp.3;
+        %tmp.5 = 3;
+        %tmp.6 = mod %tmp.4 %tmp.5;
+        symbol [ _displayMode ? 42 8 20 ];
+        putv self :_displayMode %tmp.6;
+[ "/Users/zoltanstrebely/SituationalAware/source/SituationalAwareView.mc" 44 8 ]
+        symbol [ WatchUi %tmp.7 44 8 15 ];
+        %tmp.7 = getm $.Toybox.WatchUi;
+        symbol [ requestUpdate %tmp.8 44 16 29 ];
+        %tmp.8 = getv function %tmp.7 :requestUpdate;
+        invoke %tmp.7 %tmp.8();
+_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_41_32_45_4_stop:
+    }
+    [ @file = "/Users/zoltanstrebely/SituationalAware/source/SituationalAwareView.mc"; @line = 47; @symbol_functiondef = [isTimeRegion,47,13,25]; @symbol_param<0> = [x,47,26,27]; @symbol_param<1> = [y,47,29,30]; ]
+    function isTimeRegion(x, y) {
+_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_47_32_54_4_start:
+[ "/Users/zoltanstrebely/SituationalAware/source/SituationalAwareView.mc" 48 8 ]
+_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_49_12_52_34_begin:
+_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_49_12_51_34_begin:
+_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_49_12_50_33_begin:
+        %tmp.1 = lgetv %x;
+        symbol [ x %tmp.1 49 12 13 ];
+        symbol [ _width %tmp.3 49 18 24 ];
+        %tmp.3 = getv ? :_width;
+        %tmp.4 = 15;
+        %tmp.5 = mul %tmp.3 %tmp.4;
+        %tmp.6 = 100;
+        %tmp.7 = div %tmp.5 %tmp.6;
+        %tmp.8 = gte %tmp.1 %tmp.7;
+        %tmp.9 = dup %tmp.8;
+        bf %tmp.9 @_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_50_12_50_33_end;
+_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_50_12_50_33_true:
+        %tmp.10 = lgetv %x;
+        symbol [ x %tmp.10 50 12 13 ];
+        symbol [ _width %tmp.12 50 18 24 ];
+        %tmp.12 = getv ? :_width;
+        %tmp.13 = 85;
+        %tmp.14 = mul %tmp.12 %tmp.13;
+        %tmp.15 = 100;
+        %tmp.16 = div %tmp.14 %tmp.15;
+        %tmp.17 = lte %tmp.10 %tmp.16;
+        %tmp.18 = and %tmp.8 %tmp.17;
+        push %tmp.18;
+_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_50_12_50_33_end:
+        %tmp.19 = phi [%tmp.9 @_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_49_12_50_33_begin] [%tmp.18 @_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_50_12_50_33_true] [%tmp.19 @_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_50_12_50_33_end];
+        %tmp.20 = dup %tmp.19;
+        bf %tmp.20 @_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_51_12_51_34_end;
+_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_51_12_51_34_true:
+        %tmp.21 = lgetv %y;
+        symbol [ y %tmp.21 51 12 13 ];
+        symbol [ _height %tmp.23 51 18 25 ];
+        %tmp.23 = getv ? :_height;
+        %tmp.24 = 17;
+        %tmp.25 = mul %tmp.23 %tmp.24;
+        %tmp.26 = 100;
+        %tmp.27 = div %tmp.25 %tmp.26;
+        %tmp.28 = gte %tmp.21 %tmp.27;
+        %tmp.29 = and %tmp.19 %tmp.28;
+        push %tmp.29;
+_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_51_12_51_34_end:
+        %tmp.30 = phi [%tmp.20 @_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_49_12_51_34_begin] [%tmp.29 @_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_51_12_51_34_true] [%tmp.30 @_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_51_12_51_34_end];
+        %tmp.31 = dup %tmp.30;
+        bf %tmp.31 @_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_52_12_52_34_end;
+_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_52_12_52_34_true:
+        %tmp.32 = lgetv %y;
+        symbol [ y %tmp.32 52 12 13 ];
+        symbol [ _height %tmp.34 52 18 25 ];
+        %tmp.34 = getv ? :_height;
+        %tmp.35 = 38;
+        %tmp.36 = mul %tmp.34 %tmp.35;
+        %tmp.37 = 100;
+        %tmp.38 = div %tmp.36 %tmp.37;
+        %tmp.39 = lte %tmp.32 %tmp.38;
+        %tmp.40 = and %tmp.30 %tmp.39;
+        push %tmp.40;
+_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_52_12_52_34_end:
+        %tmp.41 = phi [%tmp.31 @_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_49_12_52_34_begin] [%tmp.40 @_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_52_12_52_34_true] [%tmp.41 @_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_52_12_52_34_end];
+        ret %tmp.41;
+_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_47_32_54_4_stop:
+    }
+    [ @file = "/Users/zoltanstrebely/SituationalAware/source/SituationalAwareView.mc"; @line = 60; @symbol_functiondef = [onUpdate,60,13,21]; @symbol_param<0> = [dc,60,22,24]; ]
+    function onUpdate(dc) {
+_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_60_26_260_4_start:
+[ "/Users/zoltanstrebely/SituationalAware/source/SituationalAwareView.mc" 62 8 ]
+        %tmp.1 = lgetv %dc;
+        symbol [ dc %tmp.1 62 8 10 ];
+        symbol [ setColor %tmp.2 62 11 19 ];
+        %tmp.2 = getv function %tmp.1 :setColor;
+        symbol [ Graphics %tmp.3 63 12 20 ];
+        %tmp.3 = getm $.Toybox.Graphics;
+        symbol [ COLOR_WHITE %tmp.4 63 21 32 ];
+        %tmp.4 = getv %tmp.3 :COLOR_WHITE;
+        symbol [ Graphics %tmp.5 64 12 20 ];
+        %tmp.5 = getm $.Toybox.Graphics;
+        symbol [ COLOR_BLACK %tmp.6 64 21 32 ];
+        %tmp.6 = getv %tmp.5 :COLOR_BLACK;
+        invoke %tmp.1 %tmp.2(%tmp.4, %tmp.6);
+[ "/Users/zoltanstrebely/SituationalAware/source/SituationalAwareView.mc" 67 8 ]
+        %tmp.7 = lgetv %dc;
+        symbol [ dc %tmp.7 67 17 19 ];
+        symbol [ getWidth %tmp.8 67 20 28 ];
+        %tmp.8 = getv function %tmp.7 :getWidth;
+        %tmp.9 = invoke %tmp.7 %tmp.8();
+        symbol [ _width ? 67 8 14 ];
+        putv self :_width %tmp.9;
+[ "/Users/zoltanstrebely/SituationalAware/source/SituationalAwareView.mc" 68 8 ]
+        %tmp.10 = lgetv %dc;
+        symbol [ dc %tmp.10 68 18 20 ];
+        symbol [ getHeight %tmp.11 68 21 30 ];
+        %tmp.11 = getv function %tmp.10 :getHeight;
+        %tmp.12 = invoke %tmp.10 %tmp.11();
+        symbol [ _height ? 68 8 15 ];
+        putv self :_height %tmp.12;
+[ "/Users/zoltanstrebely/SituationalAware/source/SituationalAwareView.mc" 70 8 ]
+        %tmp.13 = lgetv %dc;
+        symbol [ dc %tmp.13 70 8 10 ];
+        symbol [ clear %tmp.14 70 11 16 ];
+        %tmp.14 = getv function %tmp.13 :clear;
+        invoke %tmp.13 %tmp.14();
+[ "/Users/zoltanstrebely/SituationalAware/source/SituationalAwareView.mc" 72 8 ]
+        [ "_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_60_26_260_4_start" "_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_60_26_260_4_stop" ]
+        %now.1 = local;
+        symbol [ now %now.1 72 12 15 ];
+        symbol [ Time %tmp.15 72 18 22 ];
+        %tmp.15 = getm $.Toybox.Time;
+        symbol [ now %tmp.16 72 23 26 ];
+        %tmp.16 = getv function %tmp.15 :now;
+        %tmp.17 = invoke %tmp.15 %tmp.16();
+        lputv %now.1 %tmp.17;
+        symbol [ now %now.1 72 12 15 ];
+[ "/Users/zoltanstrebely/SituationalAware/source/SituationalAwareView.mc" 73 8 ]
+        [ "_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_60_26_260_4_start" "_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_60_26_260_4_stop" ]
+        %clock.2 = local;
+        symbol [ clock %clock.2 73 12 17 ];
+        symbol [ System %tmp.18 73 20 26 ];
+        %tmp.18 = getm $.Toybox.System;
+        symbol [ getClockTime %tmp.19 73 27 39 ];
+        %tmp.19 = getv function %tmp.18 :getClockTime;
+        %tmp.20 = invoke %tmp.18 %tmp.19();
+        lputv %clock.2 %tmp.20;
+        symbol [ clock %clock.2 73 12 17 ];
+[ "/Users/zoltanstrebely/SituationalAware/source/SituationalAwareView.mc" 75 8 ]
+        [ "_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_60_26_260_4_start" "_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_60_26_260_4_stop" ]
+        %date.3 = local;
+        symbol [ date %date.3 75 12 16 ];
+        symbol [ Gregorian %tmp.21 75 19 28 ];
+        %tmp.21 = getm $.Toybox.Time.Gregorian;
+        symbol [ info %tmp.22 75 29 33 ];
+        %tmp.22 = getv function %tmp.21 :info;
+        %tmp.23 = lgetv %now.1;
+        symbol [ now %tmp.23 76 12 15 ];
+        symbol [ Time %tmp.24 77 12 16 ];
+        %tmp.24 = getm $.Toybox.Time;
+        symbol [ FORMAT_MEDIUM %tmp.25 77 17 30 ];
+        %tmp.25 = getv %tmp.24 :FORMAT_MEDIUM;
+        %tmp.26 = invoke %tmp.21 %tmp.22(%tmp.23, %tmp.25);
+        lputv %date.3 %tmp.26;
+        symbol [ date %date.3 75 12 16 ];
+[ "/Users/zoltanstrebely/SituationalAware/source/SituationalAwareView.mc" 80 8 ]
+        [ "_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_60_26_260_4_start" "_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_60_26_260_4_stop" ]
+        %dateText.4 = local;
+        symbol [ dateText %dateText.4 80 12 20 ];
+        %tmp.27 = lgetv %date.3;
+        symbol [ date %tmp.27 81 12 16 ];
+        symbol [ day %tmp.28 81 17 20 ];
+        %tmp.28 = getv %tmp.27 :day;
+        symbol [ format %tmp.29 81 21 27 ];
+        %tmp.29 = getv function %tmp.28 :format;
+        %tmp.30 = "%02d";
+        %tmp.31 = invoke %tmp.28 %tmp.29(%tmp.30);
+        %tmp.32 = " ";
+        %tmp.33 = add %tmp.31 %tmp.32;
+        %tmp.34 = lgetv %date.3;
+        symbol [ date %tmp.34 82 12 16 ];
+        symbol [ month %tmp.35 82 17 22 ];
+        %tmp.35 = getv %tmp.34 :month;
+        %tmp.36 = add %tmp.33 %tmp.35;
+        %tmp.37 = " ";
+        %tmp.38 = add %tmp.36 %tmp.37;
+        %tmp.39 = lgetv %date.3;
+        symbol [ date %tmp.39 83 12 16 ];
+        symbol [ year %tmp.40 83 17 21 ];
+        %tmp.40 = getv %tmp.39 :year;
+        %tmp.41 = add %tmp.38 %tmp.40;
+        lputv %dateText.4 %tmp.41;
+        symbol [ dateText %dateText.4 80 12 20 ];
+[ "/Users/zoltanstrebely/SituationalAware/source/SituationalAwareView.mc" 85 8 ]
+        [ "_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_60_26_260_4_start" "_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_60_26_260_4_stop" ]
+        %timeText.5 = local;
+        symbol [ timeText %timeText.5 85 12 20 ];
+        %tmp.42 = lgetv %clock.2;
+        symbol [ clock %tmp.42 86 12 17 ];
+        symbol [ hour %tmp.43 86 18 22 ];
+        %tmp.43 = getv %tmp.42 :hour;
+        symbol [ format %tmp.44 86 23 29 ];
+        %tmp.44 = getv function %tmp.43 :format;
+        %tmp.45 = "%02d";
+        %tmp.46 = invoke %tmp.43 %tmp.44(%tmp.45);
+        %tmp.47 = ":";
+        %tmp.48 = add %tmp.46 %tmp.47;
+        %tmp.49 = lgetv %clock.2;
+        symbol [ clock %tmp.49 87 12 17 ];
+        symbol [ min %tmp.50 87 18 21 ];
+        %tmp.50 = getv %tmp.49 :min;
+        symbol [ format %tmp.51 87 22 28 ];
+        %tmp.51 = getv function %tmp.50 :format;
+        %tmp.52 = "%02d";
+        %tmp.53 = invoke %tmp.50 %tmp.51(%tmp.52);
+        %tmp.54 = add %tmp.48 %tmp.53;
+        lputv %timeText.5 %tmp.54;
+        symbol [ timeText %timeText.5 85 12 20 ];
+[ "/Users/zoltanstrebely/SituationalAware/source/SituationalAwareView.mc" 91 8 ]
+        [ "_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_60_26_260_4_start" "_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_60_26_260_4_stop" ]
+        %altitude.6 = local;
+        symbol [ altitude %altitude.6 91 12 20 ];
+        %tmp.55 = "--";
+        lputv %altitude.6 %tmp.55;
+        symbol [ altitude %altitude.6 91 12 20 ];
+[ "/Users/zoltanstrebely/SituationalAware/source/SituationalAwareView.mc" 92 8 ]
+        [ "_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_60_26_260_4_start" "_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_60_26_260_4_stop" ]
+        %latitude.7 = local;
+        symbol [ latitude %latitude.7 92 12 20 ];
+        %tmp.56 = "--";
+        lputv %latitude.7 %tmp.56;
+        symbol [ latitude %latitude.7 92 12 20 ];
+[ "/Users/zoltanstrebely/SituationalAware/source/SituationalAwareView.mc" 93 8 ]
+        [ "_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_60_26_260_4_start" "_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_60_26_260_4_stop" ]
+        %longitude.8 = local;
+        symbol [ longitude %longitude.8 93 12 21 ];
+        %tmp.57 = "--";
+        lputv %longitude.8 %tmp.57;
+        symbol [ longitude %longitude.8 93 12 21 ];
+[ "/Users/zoltanstrebely/SituationalAware/source/SituationalAwareView.mc" 95 8 ]
+        [ "_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_60_26_260_4_start" "_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_60_26_260_4_stop" ]
+        %sunrise.9 = local;
+        symbol [ sunrise %sunrise.9 95 12 19 ];
+        %tmp.58 = "--:--";
+        lputv %sunrise.9 %tmp.58;
+        symbol [ sunrise %sunrise.9 95 12 19 ];
+[ "/Users/zoltanstrebely/SituationalAware/source/SituationalAwareView.mc" 96 8 ]
+        [ "_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_60_26_260_4_start" "_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_60_26_260_4_stop" ]
+        %sunset.10 = local;
+        symbol [ sunset %sunset.10 96 12 18 ];
+        %tmp.59 = "--:--";
+        lputv %sunset.10 %tmp.59;
+        symbol [ sunset %sunset.10 96 12 18 ];
+[ "/Users/zoltanstrebely/SituationalAware/source/SituationalAwareView.mc" 98 8 ]
+        [ "_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_60_26_260_4_start" "_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_60_26_260_4_stop" ]
+        %dawn.11 = local;
+        symbol [ dawn %dawn.11 98 12 16 ];
+        %tmp.60 = "--:--";
+        lputv %dawn.11 %tmp.60;
+        symbol [ dawn %dawn.11 98 12 16 ];
+[ "/Users/zoltanstrebely/SituationalAware/source/SituationalAwareView.mc" 99 8 ]
+        [ "_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_60_26_260_4_start" "_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_60_26_260_4_stop" ]
+        %dusk.12 = local;
+        symbol [ dusk %dusk.12 99 12 16 ];
+        %tmp.61 = "--:--";
+        lputv %dusk.12 %tmp.61;
+        symbol [ dusk %dusk.12 99 12 16 ];
+[ "/Users/zoltanstrebely/SituationalAware/source/SituationalAwareView.mc" 101 8 ]
+        [ "_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_60_26_260_4_start" "_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_60_26_260_4_stop" ]
+        %moonrise.13 = local;
+        symbol [ moonrise %moonrise.13 101 12 20 ];
+        %tmp.62 = "--:--";
+        lputv %moonrise.13 %tmp.62;
+        symbol [ moonrise %moonrise.13 101 12 20 ];
+[ "/Users/zoltanstrebely/SituationalAware/source/SituationalAwareView.mc" 102 8 ]
+        [ "_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_60_26_260_4_start" "_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_60_26_260_4_stop" ]
+        %moonset.14 = local;
+        symbol [ moonset %moonset.14 102 12 19 ];
+        %tmp.63 = "--:--";
+        lputv %moonset.14 %tmp.63;
+        symbol [ moonset %moonset.14 102 12 19 ];
+[ "/Users/zoltanstrebely/SituationalAware/source/SituationalAwareView.mc" 106 8 ]
+        [ "_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_60_26_260_4_start" "_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_60_26_260_4_stop" ]
+        %moonPhase.15 = local;
+        symbol [ moonPhase %moonPhase.15 106 12 21 ];
+        symbol [ _lunarService %tmp.65 106 24 37 ];
+        %tmp.65 = getv ? :_lunarService;
+        symbol [ getPhase %tmp.66 106 38 46 ];
+        %tmp.66 = getv function %tmp.65 :getPhase;
+        %tmp.67 = lgetv %now.1;
+        symbol [ now %tmp.67 106 47 50 ];
+        %tmp.68 = invoke %tmp.65 %tmp.66(%tmp.67);
+        lputv %moonPhase.15 %tmp.68;
+        symbol [ moonPhase %moonPhase.15 106 12 21 ];
+[ "/Users/zoltanstrebely/SituationalAware/source/SituationalAwareView.mc" 110 8 ]
+        [ "_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_60_26_260_4_start" "_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_60_26_260_4_stop" ]
+        %activity.16 = local;
+        symbol [ activity %activity.16 110 12 20 ];
+        symbol [ Activity %tmp.69 110 23 31 ];
+        %tmp.69 = getm $.Toybox.Activity;
+        symbol [ getActivityInfo %tmp.70 110 32 47 ];
+        %tmp.70 = getv function %tmp.69 :getActivityInfo;
+        %tmp.71 = invoke %tmp.69 %tmp.70();
+        lputv %activity.16 %tmp.71;
+        symbol [ activity %activity.16 110 12 20 ];
+[ "/Users/zoltanstrebely/SituationalAware/source/SituationalAwareView.mc" 112 8 ]
+_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_112_8_171_8_if_stmt:
+        %tmp.72 = lgetv %activity.16;
+        symbol [ activity %tmp.72 112 12 20 ];
+        %tmp.73 = null;
+        %tmp.74 = ne %tmp.72 %tmp.73;
+        bf %tmp.74 @_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_112_8_171_8_if_end;
+_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_112_8_171_8_if_true:
+_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_112_30_171_8_start:
+[ "/Users/zoltanstrebely/SituationalAware/source/SituationalAwareView.mc" 116 12 ]
+_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_116_12_121_12_if_stmt:
+        %tmp.75 = lgetv %activity.16;
+        symbol [ activity %tmp.75 116 16 24 ];
+        %tmp.76 = as %tmp.75 { (!Null) };
+        symbol [ altitude %tmp.77 116 25 33 ];
+        %tmp.77 = getv %tmp.76 :altitude;
+        %tmp.78 = null;
+        %tmp.79 = ne %tmp.77 %tmp.78;
+        bf %tmp.79 @_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_116_12_121_12_if_end;
+_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_116_12_121_12_if_true:
+_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_116_43_121_12_start:
+[ "/Users/zoltanstrebely/SituationalAware/source/SituationalAwareView.mc" 118 16 ]
+        %tmp.80 = lgetv %activity.16;
+        symbol [ activity %tmp.80 119 21 29 ];
+        %tmp.81 = as %tmp.80 { (!Null) };
+        symbol [ altitude %tmp.82 119 30 38 ];
+        %tmp.82 = getv %tmp.81 :altitude;
+        %tmp.83 = 3.28084;
+        %tmp.84 = mul %tmp.82 %tmp.83;
+        symbol [ format %tmp.85 120 21 27 ];
+        %tmp.85 = getv function %tmp.84 :format;
+        %tmp.86 = "%.0f";
+        %tmp.87 = invoke %tmp.84 %tmp.85(%tmp.86);
+        %tmp.88 = " ft";
+        %tmp.89 = add %tmp.87 %tmp.88;
+        lputv %altitude.6 %tmp.89;
+        symbol [ altitude %altitude.6 118 16 24 ];
+_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_116_43_121_12_stop:
+        goto @_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_116_12_121_12_if_end;
+_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_116_12_121_12_if_end:
+[ "/Users/zoltanstrebely/SituationalAware/source/SituationalAwareView.mc" 125 12 ]
+_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_125_12_170_12_if_stmt:
+        %tmp.90 = lgetv %activity.16;
+        symbol [ activity %tmp.90 125 16 24 ];
+        %tmp.91 = as %tmp.90 { (!Null) };
+        symbol [ currentLocation %tmp.92 125 25 40 ];
+        %tmp.92 = getv %tmp.91 :currentLocation;
+        %tmp.93 = null;
+        %tmp.94 = ne %tmp.92 %tmp.93;
+        bf %tmp.94 @_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_125_12_170_12_if_end;
+_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_125_12_170_12_if_true:
+_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_125_50_170_12_start:
+[ "/Users/zoltanstrebely/SituationalAware/source/SituationalAwareView.mc" 127 16 ]
+        [ "_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_125_50_170_12_start" "_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_125_50_170_12_stop" ]
+        %location.17 = local;
+        symbol [ location %location.17 127 20 28 ];
+        %tmp.95 = lgetv %activity.16;
+        symbol [ activity %tmp.95 127 31 39 ];
+        %tmp.96 = as %tmp.95 { (!Null) };
+        symbol [ currentLocation %tmp.97 127 40 55 ];
+        %tmp.97 = getv %tmp.96 :currentLocation;
+        lputv %location.17 %tmp.97;
+        symbol [ location %location.17 127 20 28 ];
+[ "/Users/zoltanstrebely/SituationalAware/source/SituationalAwareView.mc" 128 16 ]
+        [ "_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_125_50_170_12_start" "_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_125_50_170_12_stop" ]
+        %degrees.18 = local;
+        symbol [ degrees %degrees.18 128 20 27 ];
+        %tmp.98 = lgetv %location.17;
+        symbol [ location %tmp.98 128 30 38 ];
+        symbol [ toDegrees %tmp.99 128 39 48 ];
+        %tmp.99 = getv function %tmp.98 :toDegrees;
+        %tmp.100 = invoke %tmp.98 %tmp.99();
+        lputv %degrees.18 %tmp.100;
+        symbol [ degrees %degrees.18 128 20 27 ];
+[ "/Users/zoltanstrebely/SituationalAware/source/SituationalAwareView.mc" 130 16 ]
+        %tmp.101 = lgetv %degrees.18;
+        symbol [ degrees %tmp.101 130 27 34 ];
+        %tmp.102 = 0;
+        %tmp.103 = agetv %tmp.101 %tmp.102;
+        symbol [ format %tmp.104 130 38 44 ];
+        %tmp.104 = getv function %tmp.103 :format;
+        %tmp.105 = "%.4f";
+        %tmp.106 = invoke %tmp.103 %tmp.104(%tmp.105);
+        lputv %latitude.7 %tmp.106;
+        symbol [ latitude %latitude.7 130 16 24 ];
+[ "/Users/zoltanstrebely/SituationalAware/source/SituationalAwareView.mc" 131 16 ]
+        %tmp.107 = lgetv %degrees.18;
+        symbol [ degrees %tmp.107 131 28 35 ];
+        %tmp.108 = 1;
+        %tmp.109 = agetv %tmp.107 %tmp.108;
+        symbol [ format %tmp.110 131 39 45 ];
+        %tmp.110 = getv function %tmp.109 :format;
+        %tmp.111 = "%.4f";
+        %tmp.112 = invoke %tmp.109 %tmp.110(%tmp.111);
+        lputv %longitude.8 %tmp.112;
+        symbol [ longitude %longitude.8 131 16 25 ];
+[ "/Users/zoltanstrebely/SituationalAware/source/SituationalAwareView.mc" 135 16 ]
+        %tmp.113 = self;
+        symbol [ formatMoment %tmp.114 135 26 38 ];
+        %tmp.114 = getv function %tmp.113 :formatMoment;
+        symbol [ Weather %tmp.115 136 20 27 ];
+        %tmp.115 = getm $.Toybox.Weather;
+        symbol [ getSunrise %tmp.116 136 28 38 ];
+        %tmp.116 = getv function %tmp.115 :getSunrise;
+        %tmp.117 = lgetv %location.17;
+        symbol [ location %tmp.117 136 39 47 ];
+        %tmp.118 = lgetv %now.1;
+        symbol [ now %tmp.118 136 49 52 ];
+        %tmp.119 = invoke %tmp.115 %tmp.116(%tmp.117, %tmp.118);
+        %tmp.120 = invoke %tmp.113 %tmp.114(%tmp.119);
+        lputv %sunrise.9 %tmp.120;
+        symbol [ sunrise %sunrise.9 135 16 23 ];
+[ "/Users/zoltanstrebely/SituationalAware/source/SituationalAwareView.mc" 139 16 ]
+        %tmp.121 = self;
+        symbol [ formatMoment %tmp.122 139 25 37 ];
+        %tmp.122 = getv function %tmp.121 :formatMoment;
+        symbol [ Weather %tmp.123 140 20 27 ];
+        %tmp.123 = getm $.Toybox.Weather;
+        symbol [ getSunset %tmp.124 140 28 37 ];
+        %tmp.124 = getv function %tmp.123 :getSunset;
+        %tmp.125 = lgetv %location.17;
+        symbol [ location %tmp.125 140 38 46 ];
+        %tmp.126 = lgetv %now.1;
+        symbol [ now %tmp.126 140 48 51 ];
+        %tmp.127 = invoke %tmp.123 %tmp.124(%tmp.125, %tmp.126);
+        %tmp.128 = invoke %tmp.121 %tmp.122(%tmp.127);
+        lputv %sunset.10 %tmp.128;
+        symbol [ sunset %sunset.10 139 16 22 ];
+[ "/Users/zoltanstrebely/SituationalAware/source/SituationalAwareView.mc" 145 16 ]
+        [ "_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_125_50_170_12_start" "_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_125_50_170_12_stop" ]
+        %civilTwilight.19 = local;
+        symbol [ civilTwilight %civilTwilight.19 145 20 33 ];
+        symbol [ _solarService %tmp.130 146 20 33 ];
+        %tmp.130 = getv ? :_solarService;
+        symbol [ getCivilTwilight %tmp.131 146 34 50 ];
+        %tmp.131 = getv function %tmp.130 :getCivilTwilight;
+        %tmp.132 = lgetv %location.17;
+        symbol [ location %tmp.132 147 24 32 ];
+        %tmp.133 = lgetv %now.1;
+        symbol [ now %tmp.133 148 24 27 ];
+        %tmp.134 = invoke %tmp.130 %tmp.131(%tmp.132, %tmp.133);
+        lputv %civilTwilight.19 %tmp.134;
+        symbol [ civilTwilight %civilTwilight.19 145 20 33 ];
+[ "/Users/zoltanstrebely/SituationalAware/source/SituationalAwareView.mc" 151 16 ]
+_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_151_16_155_16_if_stmt:
+        %tmp.135 = lgetv %civilTwilight.19;
+        symbol [ civilTwilight %tmp.135 151 20 33 ];
+        symbol [ Toybox %tmp.137 151 45 51 ];
+        %tmp.137 = getv ? :Toybox;
+        symbol [ Lang %tmp.138 151 52 56 ];
+        %tmp.138 = getv %tmp.137 :Lang;
+        symbol [ Array %tmp.139 151 57 62 ];
+        %tmp.139 = getv %tmp.138 :Array;
+        %tmp.140 = isa %tmp.135 %tmp.139;
+        bf %tmp.140 @_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_151_16_155_16_if_end;
+_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_151_16_155_16_if_true:
+_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_151_64_155_16_start:
+[ "/Users/zoltanstrebely/SituationalAware/source/SituationalAwareView.mc" 153 20 ]
+        %tmp.141 = self;
+        symbol [ formatMoment %tmp.142 153 27 39 ];
+        %tmp.142 = getv function %tmp.141 :formatMoment;
+        %tmp.143 = lgetv %civilTwilight.19;
+        symbol [ civilTwilight %tmp.143 153 40 53 ];
+        %tmp.144 = as %tmp.143 { (Toybox.Lang.Array) };
+        %tmp.145 = 0;
+        %tmp.146 = agetv %tmp.144 %tmp.145;
+        %tmp.147 = invoke %tmp.141 %tmp.142(%tmp.146);
+        lputv %dawn.11 %tmp.147;
+        symbol [ dawn %dawn.11 153 20 24 ];
+[ "/Users/zoltanstrebely/SituationalAware/source/SituationalAwareView.mc" 154 20 ]
+        %tmp.148 = self;
+        symbol [ formatMoment %tmp.149 154 27 39 ];
+        %tmp.149 = getv function %tmp.148 :formatMoment;
+        %tmp.150 = lgetv %civilTwilight.19;
+        symbol [ civilTwilight %tmp.150 154 40 53 ];
+        %tmp.151 = as %tmp.150 { (Toybox.Lang.Array) };
+        %tmp.152 = 1;
+        %tmp.153 = agetv %tmp.151 %tmp.152;
+        %tmp.154 = invoke %tmp.148 %tmp.149(%tmp.153);
+        lputv %dusk.12 %tmp.154;
+        symbol [ dusk %dusk.12 154 20 24 ];
+_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_151_64_155_16_stop:
+        goto @_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_151_16_155_16_if_end;
+_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_151_16_155_16_if_end:
+[ "/Users/zoltanstrebely/SituationalAware/source/SituationalAwareView.mc" 159 16 ]
+        [ "_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_125_50_170_12_start" "_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_125_50_170_12_stop" ]
+        %lunarEvents.20 = local;
+        symbol [ lunarEvents %lunarEvents.20 159 20 31 ];
+        symbol [ _lunarService %tmp.156 160 20 33 ];
+        %tmp.156 = getv ? :_lunarService;
+        symbol [ getRiseSet %tmp.157 160 34 44 ];
+        %tmp.157 = getv function %tmp.156 :getRiseSet;
+        %tmp.158 = lgetv %location.17;
+        symbol [ location %tmp.158 161 24 32 ];
+        %tmp.159 = lgetv %now.1;
+        symbol [ now %tmp.159 162 24 27 ];
+        %tmp.160 = invoke %tmp.156 %tmp.157(%tmp.158, %tmp.159);
+        lputv %lunarEvents.20 %tmp.160;
+        symbol [ lunarEvents %lunarEvents.20 159 20 31 ];
+[ "/Users/zoltanstrebely/SituationalAware/source/SituationalAwareView.mc" 165 16 ]
+_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_165_16_169_16_if_stmt:
+        %tmp.161 = lgetv %lunarEvents.20;
+        symbol [ lunarEvents %tmp.161 165 20 31 ];
+        symbol [ Toybox %tmp.163 165 43 49 ];
+        %tmp.163 = getv ? :Toybox;
+        symbol [ Lang %tmp.164 165 50 54 ];
+        %tmp.164 = getv %tmp.163 :Lang;
+        symbol [ Array %tmp.165 165 55 60 ];
+        %tmp.165 = getv %tmp.164 :Array;
+        %tmp.166 = isa %tmp.161 %tmp.165;
+        bf %tmp.166 @_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_165_16_169_16_if_end;
+_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_165_16_169_16_if_true:
+_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_165_62_169_16_start:
+[ "/Users/zoltanstrebely/SituationalAware/source/SituationalAwareView.mc" 167 20 ]
+        %tmp.167 = self;
+        symbol [ formatMoment %tmp.168 167 31 43 ];
+        %tmp.168 = getv function %tmp.167 :formatMoment;
+        %tmp.169 = lgetv %lunarEvents.20;
+        symbol [ lunarEvents %tmp.169 167 44 55 ];
+        %tmp.170 = as %tmp.169 { (Toybox.Lang.Array) };
+        %tmp.171 = 0;
+        %tmp.172 = agetv %tmp.170 %tmp.171;
+        %tmp.173 = invoke %tmp.167 %tmp.168(%tmp.172);
+        lputv %moonrise.13 %tmp.173;
+        symbol [ moonrise %moonrise.13 167 20 28 ];
+[ "/Users/zoltanstrebely/SituationalAware/source/SituationalAwareView.mc" 168 20 ]
+        %tmp.174 = self;
+        symbol [ formatMoment %tmp.175 168 30 42 ];
+        %tmp.175 = getv function %tmp.174 :formatMoment;
+        %tmp.176 = lgetv %lunarEvents.20;
+        symbol [ lunarEvents %tmp.176 168 43 54 ];
+        %tmp.177 = as %tmp.176 { (Toybox.Lang.Array) };
+        %tmp.178 = 1;
+        %tmp.179 = agetv %tmp.177 %tmp.178;
+        %tmp.180 = invoke %tmp.174 %tmp.175(%tmp.179);
+        lputv %moonset.14 %tmp.180;
+        symbol [ moonset %moonset.14 168 20 27 ];
+_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_165_62_169_16_stop:
+        goto @_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_165_16_169_16_if_end;
+_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_165_16_169_16_if_end:
+_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_125_50_170_12_stop:
+        goto @_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_125_12_170_12_if_end;
+_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_125_12_170_12_if_end:
+_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_112_30_171_8_stop:
+        goto @_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_112_8_171_8_if_end;
+_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_112_8_171_8_if_end:
+[ "/Users/zoltanstrebely/SituationalAware/source/SituationalAwareView.mc" 177 8 ]
+        [ "_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_60_26_260_4_start" "_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_60_26_260_4_stop" ]
+        %w.21 = local;
+        symbol [ w %w.21 177 12 13 ];
+        symbol [ _width %tmp.182 177 16 22 ];
+        %tmp.182 = getv ? :_width;
+        lputv %w.21 %tmp.182;
+        symbol [ w %w.21 177 12 13 ];
+[ "/Users/zoltanstrebely/SituationalAware/source/SituationalAwareView.mc" 178 8 ]
+        [ "_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_60_26_260_4_start" "_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_60_26_260_4_stop" ]
+        %h.22 = local;
+        symbol [ h %h.22 178 12 13 ];
+        symbol [ _height %tmp.184 178 16 23 ];
+        %tmp.184 = getv ? :_height;
+        lputv %h.22 %tmp.184;
+        symbol [ h %h.22 178 12 13 ];
+[ "/Users/zoltanstrebely/SituationalAware/source/SituationalAwareView.mc" 182 8 ]
+        %tmp.185 = self;
+        symbol [ drawCentered %tmp.186 182 8 20 ];
+        %tmp.186 = getv function %tmp.185 :drawCentered;
+        %tmp.187 = lgetv %dc;
+        symbol [ dc %tmp.187 183 12 14 ];
+        %tmp.188 = lgetv %h.22;
+        symbol [ h %tmp.188 184 13 14 ];
+        %tmp.189 = 12;
+        %tmp.190 = mul %tmp.188 %tmp.189;
+        %tmp.191 = 100;
+        %tmp.192 = div %tmp.190 %tmp.191;
+        symbol [ Graphics %tmp.193 185 12 20 ];
+        %tmp.193 = getm $.Toybox.Graphics;
+        symbol [ FONT_XTINY %tmp.194 185 21 31 ];
+        %tmp.194 = getv %tmp.193 :FONT_XTINY;
+        %tmp.195 = lgetv %dateText.4;
+        symbol [ dateText %tmp.195 186 12 20 ];
+        invoke %tmp.185 %tmp.186(%tmp.187, %tmp.192, %tmp.194, %tmp.195);
+[ "/Users/zoltanstrebely/SituationalAware/source/SituationalAwareView.mc" 191 8 ]
+        %tmp.196 = self;
+        symbol [ drawTimeRegion %tmp.197 191 8 22 ];
+        %tmp.197 = getv function %tmp.196 :drawTimeRegion;
+        %tmp.198 = lgetv %dc;
+        symbol [ dc %tmp.198 192 12 14 ];
+        %tmp.199 = lgetv %timeText.5;
+        symbol [ timeText %tmp.199 193 12 20 ];
+        %tmp.200 = lgetv %dawn.11;
+        symbol [ dawn %tmp.200 194 12 16 ];
+        %tmp.201 = lgetv %dusk.12;
+        symbol [ dusk %tmp.201 195 12 16 ];
+        %tmp.202 = lgetv %sunrise.9;
+        symbol [ sunrise %tmp.202 196 12 19 ];
+        %tmp.203 = lgetv %sunset.10;
+        symbol [ sunset %tmp.203 197 12 18 ];
+        invoke %tmp.196 %tmp.197(%tmp.198, %tmp.199, %tmp.200, %tmp.201, %tmp.202, %tmp.203);
+[ "/Users/zoltanstrebely/SituationalAware/source/SituationalAwareView.mc" 202 8 ]
+        %tmp.204 = lgetv %dc;
+        symbol [ dc %tmp.204 202 8 10 ];
+        symbol [ drawLine %tmp.205 202 11 19 ];
+        %tmp.205 = getv function %tmp.204 :drawLine;
+        %tmp.206 = lgetv %w.21;
+        symbol [ w %tmp.206 203 13 14 ];
+        %tmp.207 = 15;
+        %tmp.208 = mul %tmp.206 %tmp.207;
+        %tmp.209 = 100;
+        %tmp.210 = div %tmp.208 %tmp.209;
+        %tmp.211 = lgetv %h.22;
+        symbol [ h %tmp.211 204 13 14 ];
+        %tmp.212 = 38;
+        %tmp.213 = mul %tmp.211 %tmp.212;
+        %tmp.214 = 100;
+        %tmp.215 = div %tmp.213 %tmp.214;
+        %tmp.216 = lgetv %w.21;
+        symbol [ w %tmp.216 205 13 14 ];
+        %tmp.217 = 85;
+        %tmp.218 = mul %tmp.216 %tmp.217;
+        %tmp.219 = 100;
+        %tmp.220 = div %tmp.218 %tmp.219;
+        %tmp.221 = lgetv %h.22;
+        symbol [ h %tmp.221 206 13 14 ];
+        %tmp.222 = 38;
+        %tmp.223 = mul %tmp.221 %tmp.222;
+        %tmp.224 = 100;
+        %tmp.225 = div %tmp.223 %tmp.224;
+        invoke %tmp.204 %tmp.205(%tmp.210, %tmp.215, %tmp.220, %tmp.225);
+[ "/Users/zoltanstrebely/SituationalAware/source/SituationalAwareView.mc" 211 8 ]
+        %tmp.226 = self;
+        symbol [ drawCentered %tmp.227 211 8 20 ];
+        %tmp.227 = getv function %tmp.226 :drawCentered;
+        %tmp.228 = lgetv %dc;
+        symbol [ dc %tmp.228 212 12 14 ];
+        %tmp.229 = lgetv %h.22;
+        symbol [ h %tmp.229 213 13 14 ];
+        %tmp.230 = 44;
+        %tmp.231 = mul %tmp.229 %tmp.230;
+        %tmp.232 = 100;
+        %tmp.233 = div %tmp.231 %tmp.232;
+        symbol [ Graphics %tmp.234 214 12 20 ];
+        %tmp.234 = getm $.Toybox.Graphics;
+        symbol [ FONT_XTINY %tmp.235 214 21 31 ];
+        %tmp.235 = getv %tmp.234 :FONT_XTINY;
+        %tmp.236 = "ALTITUDE";
+        invoke %tmp.226 %tmp.227(%tmp.228, %tmp.233, %tmp.235, %tmp.236);
+[ "/Users/zoltanstrebely/SituationalAware/source/SituationalAwareView.mc" 218 8 ]
+        %tmp.237 = self;
+        symbol [ drawCentered %tmp.238 218 8 20 ];
+        %tmp.238 = getv function %tmp.237 :drawCentered;
+        %tmp.239 = lgetv %dc;
+        symbol [ dc %tmp.239 219 12 14 ];
+        %tmp.240 = lgetv %h.22;
+        symbol [ h %tmp.240 220 13 14 ];
+        %tmp.241 = 53;
+        %tmp.242 = mul %tmp.240 %tmp.241;
+        %tmp.243 = 100;
+        %tmp.244 = div %tmp.242 %tmp.243;
+        symbol [ Graphics %tmp.245 221 12 20 ];
+        %tmp.245 = getm $.Toybox.Graphics;
+        symbol [ FONT_SMALL %tmp.246 221 21 31 ];
+        %tmp.246 = getv %tmp.245 :FONT_SMALL;
+        %tmp.247 = lgetv %altitude.6;
+        symbol [ altitude %tmp.247 222 12 20 ];
+        invoke %tmp.237 %tmp.238(%tmp.239, %tmp.244, %tmp.246, %tmp.247);
+[ "/Users/zoltanstrebely/SituationalAware/source/SituationalAwareView.mc" 227 8 ]
+        %tmp.248 = lgetv %dc;
+        symbol [ dc %tmp.248 227 8 10 ];
+        symbol [ drawLine %tmp.249 227 11 19 ];
+        %tmp.249 = getv function %tmp.248 :drawLine;
+        %tmp.250 = lgetv %w.21;
+        symbol [ w %tmp.250 228 13 14 ];
+        %tmp.251 = 10;
+        %tmp.252 = mul %tmp.250 %tmp.251;
+        %tmp.253 = 100;
+        %tmp.254 = div %tmp.252 %tmp.253;
+        %tmp.255 = lgetv %h.22;
+        symbol [ h %tmp.255 229 13 14 ];
+        %tmp.256 = 60;
+        %tmp.257 = mul %tmp.255 %tmp.256;
+        %tmp.258 = 100;
+        %tmp.259 = div %tmp.257 %tmp.258;
+        %tmp.260 = lgetv %w.21;
+        symbol [ w %tmp.260 230 13 14 ];
+        %tmp.261 = 90;
+        %tmp.262 = mul %tmp.260 %tmp.261;
+        %tmp.263 = 100;
+        %tmp.264 = div %tmp.262 %tmp.263;
+        %tmp.265 = lgetv %h.22;
+        symbol [ h %tmp.265 231 13 14 ];
+        %tmp.266 = 60;
+        %tmp.267 = mul %tmp.265 %tmp.266;
+        %tmp.268 = 100;
+        %tmp.269 = div %tmp.267 %tmp.268;
+        invoke %tmp.248 %tmp.249(%tmp.254, %tmp.259, %tmp.264, %tmp.269);
+[ "/Users/zoltanstrebely/SituationalAware/source/SituationalAwareView.mc" 236 8 ]
+        %tmp.270 = self;
+        symbol [ drawLunarRegion %tmp.271 236 8 23 ];
+        %tmp.271 = getv function %tmp.270 :drawLunarRegion;
+        %tmp.272 = lgetv %dc;
+        symbol [ dc %tmp.272 237 12 14 ];
+        %tmp.273 = lgetv %moonrise.13;
+        symbol [ moonrise %tmp.273 238 12 20 ];
+        %tmp.274 = lgetv %moonset.14;
+        symbol [ moonset %tmp.274 239 12 19 ];
+        %tmp.275 = lgetv %moonPhase.15;
+        symbol [ moonPhase %tmp.275 240 12 21 ];
+        invoke %tmp.270 %tmp.271(%tmp.272, %tmp.273, %tmp.274, %tmp.275);
+[ "/Users/zoltanstrebely/SituationalAware/source/SituationalAwareView.mc" 245 8 ]
+        %tmp.276 = self;
+        symbol [ drawCentered %tmp.277 245 8 20 ];
+        %tmp.277 = getv function %tmp.276 :drawCentered;
+        %tmp.278 = lgetv %dc;
+        symbol [ dc %tmp.278 246 12 14 ];
+        %tmp.279 = lgetv %h.22;
+        symbol [ h %tmp.279 247 13 14 ];
+        %tmp.280 = 81;
+        %tmp.281 = mul %tmp.279 %tmp.280;
+        %tmp.282 = 100;
+        %tmp.283 = div %tmp.281 %tmp.282;
+        symbol [ Graphics %tmp.284 248 12 20 ];
+        %tmp.284 = getm $.Toybox.Graphics;
+        symbol [ FONT_XTINY %tmp.285 248 21 31 ];
+        %tmp.285 = getv %tmp.284 :FONT_XTINY;
+        %tmp.286 = "LAT ";
+        %tmp.287 = lgetv %latitude.7;
+        symbol [ latitude %tmp.287 249 21 29 ];
+        %tmp.288 = add %tmp.286 %tmp.287;
+        invoke %tmp.276 %tmp.277(%tmp.278, %tmp.283, %tmp.285, %tmp.288);
+[ "/Users/zoltanstrebely/SituationalAware/source/SituationalAwareView.mc" 254 8 ]
+        %tmp.289 = self;
+        symbol [ drawCentered %tmp.290 254 8 20 ];
+        %tmp.290 = getv function %tmp.289 :drawCentered;
+        %tmp.291 = lgetv %dc;
+        symbol [ dc %tmp.291 255 12 14 ];
+        %tmp.292 = lgetv %h.22;
+        symbol [ h %tmp.292 256 13 14 ];
+        %tmp.293 = 88;
+        %tmp.294 = mul %tmp.292 %tmp.293;
+        %tmp.295 = 100;
+        %tmp.296 = div %tmp.294 %tmp.295;
+        symbol [ Graphics %tmp.297 257 12 20 ];
+        %tmp.297 = getm $.Toybox.Graphics;
+        symbol [ FONT_XTINY %tmp.298 257 21 31 ];
+        %tmp.298 = getv %tmp.297 :FONT_XTINY;
+        %tmp.299 = "LON ";
+        %tmp.300 = lgetv %longitude.8;
+        symbol [ longitude %tmp.300 258 21 30 ];
+        %tmp.301 = add %tmp.299 %tmp.300;
+        invoke %tmp.289 %tmp.290(%tmp.291, %tmp.296, %tmp.298, %tmp.301);
+_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_60_26_260_4_stop:
+    }
+    [ @file = "/Users/zoltanstrebely/SituationalAware/source/SituationalAwareView.mc"; @line = 266; @symbol_functiondef = [formatMoment,266,13,25]; @symbol_param<0> = [moment,266,26,32]; ]
+    function formatMoment(moment) {
+_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_266_34_280_4_start:
+[ "/Users/zoltanstrebely/SituationalAware/source/SituationalAwareView.mc" 268 8 ]
+_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_268_8_270_8_if_stmt:
+        %tmp.1 = lgetv %moment;
+        symbol [ moment %tmp.1 268 12 18 ];
+        %tmp.2 = null;
+        %tmp.3 = eq %tmp.1 %tmp.2;
+        bf %tmp.3 @_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_268_8_270_8_if_end;
+_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_268_8_270_8_if_true:
+_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_268_28_270_8_start:
+[ "/Users/zoltanstrebely/SituationalAware/source/SituationalAwareView.mc" 269 12 ]
+        %tmp.4 = "--:--";
+        ret %tmp.4;
+_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_268_28_270_8_stop:
+        goto @_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_268_8_270_8_if_end;
+_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_268_8_270_8_if_end:
+[ "/Users/zoltanstrebely/SituationalAware/source/SituationalAwareView.mc" 272 8 ]
+        [ "_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_266_34_280_4_start" "_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_266_34_280_4_stop" ]
+        %info.1 = local;
+        symbol [ info %info.1 272 12 16 ];
+        symbol [ Gregorian %tmp.5 272 19 28 ];
+        %tmp.5 = getm $.Toybox.Time.Gregorian;
+        symbol [ info %tmp.6 272 29 33 ];
+        %tmp.6 = getv function %tmp.5 :info;
+        %tmp.7 = lgetv %moment;
+        symbol [ moment %tmp.7 273 12 18 ];
+        symbol [ Time %tmp.8 274 12 16 ];
+        %tmp.8 = getm $.Toybox.Time;
+        symbol [ FORMAT_SHORT %tmp.9 274 17 29 ];
+        %tmp.9 = getv %tmp.8 :FORMAT_SHORT;
+        %tmp.10 = invoke %tmp.5 %tmp.6(%tmp.7, %tmp.9);
+        lputv %info.1 %tmp.10;
+        symbol [ info %info.1 272 12 16 ];
+[ "/Users/zoltanstrebely/SituationalAware/source/SituationalAwareView.mc" 277 8 ]
+        %tmp.11 = lgetv %info.1;
+        symbol [ info %tmp.11 278 12 16 ];
+        symbol [ hour %tmp.12 278 17 21 ];
+        %tmp.12 = getv %tmp.11 :hour;
+        symbol [ format %tmp.13 278 22 28 ];
+        %tmp.13 = getv function %tmp.12 :format;
+        %tmp.14 = "%02d";
+        %tmp.15 = invoke %tmp.12 %tmp.13(%tmp.14);
+        %tmp.16 = ":";
+        %tmp.17 = add %tmp.15 %tmp.16;
+        %tmp.18 = lgetv %info.1;
+        symbol [ info %tmp.18 279 12 16 ];
+        symbol [ min %tmp.19 279 17 20 ];
+        %tmp.19 = getv %tmp.18 :min;
+        symbol [ format %tmp.20 279 21 27 ];
+        %tmp.20 = getv function %tmp.19 :format;
+        %tmp.21 = "%02d";
+        %tmp.22 = invoke %tmp.19 %tmp.20(%tmp.21);
+        %tmp.23 = add %tmp.17 %tmp.22;
+        ret %tmp.23;
+_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_266_34_280_4_stop:
+    }
+    [ @file = "/Users/zoltanstrebely/SituationalAware/source/SituationalAwareView.mc"; @line = 286; @symbol_functiondef = [drawCentered,286,13,25]; @symbol_param<0> = [dc,286,26,28]; @symbol_param<1> = [y,286,30,31]; @symbol_param<2> = [font,286,33,37]; @symbol_param<3> = [value,286,39,44]; ]
+    function drawCentered(dc, y, font, value) {
+_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_286_46_295_4_start:
+[ "/Users/zoltanstrebely/SituationalAware/source/SituationalAwareView.mc" 288 8 ]
+        %tmp.1 = self;
+        symbol [ drawText %tmp.2 288 8 16 ];
+        %tmp.2 = getv function %tmp.1 :drawText;
+        %tmp.3 = lgetv %dc;
+        symbol [ dc %tmp.3 289 12 14 ];
+        %tmp.4 = lgetv %dc;
+        symbol [ dc %tmp.4 290 12 14 ];
+        symbol [ getWidth %tmp.5 290 15 23 ];
+        %tmp.5 = getv function %tmp.4 :getWidth;
+        %tmp.6 = invoke %tmp.4 %tmp.5();
+        %tmp.7 = 2;
+        %tmp.8 = div %tmp.6 %tmp.7;
+        %tmp.9 = lgetv %y;
+        symbol [ y %tmp.9 291 12 13 ];
+        %tmp.10 = lgetv %font;
+        symbol [ font %tmp.10 292 12 16 ];
+        %tmp.11 = lgetv %value;
+        symbol [ value %tmp.11 293 12 17 ];
+        invoke %tmp.1 %tmp.2(%tmp.3, %tmp.8, %tmp.9, %tmp.10, %tmp.11);
+_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_286_46_295_4_stop:
+    }
+    [ @file = "/Users/zoltanstrebely/SituationalAware/source/SituationalAwareView.mc"; @line = 297; @symbol_functiondef = [drawText,297,13,21]; @symbol_param<0> = [dc,297,22,24]; @symbol_param<1> = [x,297,26,27]; @symbol_param<2> = [y,297,29,30]; @symbol_param<3> = [font,297,32,36]; @symbol_param<4> = [value,297,38,43]; ]
+    function drawText(dc, x, y, font, value) {
+_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_297_45_312_4_start:
+[ "/Users/zoltanstrebely/SituationalAware/source/SituationalAwareView.mc" 299 8 ]
+        %tmp.1 = lgetv %dc;
+        symbol [ dc %tmp.1 299 8 10 ];
+        symbol [ setColor %tmp.2 299 11 19 ];
+        %tmp.2 = getv function %tmp.1 :setColor;
+        symbol [ Graphics %tmp.3 300 12 20 ];
+        %tmp.3 = getm $.Toybox.Graphics;
+        symbol [ COLOR_WHITE %tmp.4 300 21 32 ];
+        %tmp.4 = getv %tmp.3 :COLOR_WHITE;
+        symbol [ Graphics %tmp.5 301 12 20 ];
+        %tmp.5 = getm $.Toybox.Graphics;
+        symbol [ COLOR_TRANSPARENT %tmp.6 301 21 38 ];
+        %tmp.6 = getv %tmp.5 :COLOR_TRANSPARENT;
+        invoke %tmp.1 %tmp.2(%tmp.4, %tmp.6);
+[ "/Users/zoltanstrebely/SituationalAware/source/SituationalAwareView.mc" 304 8 ]
+        %tmp.7 = lgetv %dc;
+        symbol [ dc %tmp.7 304 8 10 ];
+        symbol [ drawText %tmp.8 304 11 19 ];
+        %tmp.8 = getv function %tmp.7 :drawText;
+        %tmp.9 = lgetv %x;
+        symbol [ x %tmp.9 305 12 13 ];
+        %tmp.10 = lgetv %y;
+        symbol [ y %tmp.10 306 12 13 ];
+        %tmp.11 = lgetv %font;
+        symbol [ font %tmp.11 307 12 16 ];
+        %tmp.12 = lgetv %value;
+        symbol [ value %tmp.12 308 12 17 ];
+        symbol [ Graphics %tmp.13 309 12 20 ];
+        %tmp.13 = getm $.Toybox.Graphics;
+        symbol [ TEXT_JUSTIFY_CENTER %tmp.14 309 21 40 ];
+        %tmp.14 = getv %tmp.13 :TEXT_JUSTIFY_CENTER;
+        symbol [ Graphics %tmp.15 310 12 20 ];
+        %tmp.15 = getm $.Toybox.Graphics;
+        symbol [ TEXT_JUSTIFY_VCENTER %tmp.16 310 21 41 ];
+        %tmp.16 = getv %tmp.15 :TEXT_JUSTIFY_VCENTER;
+        %tmp.17 = bitor %tmp.14 %tmp.16;
+        invoke %tmp.7 %tmp.8(%tmp.9, %tmp.10, %tmp.11, %tmp.12, %tmp.17);
+_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_297_45_312_4_stop:
+    }
+    [ @file = "/Users/zoltanstrebely/SituationalAware/source/SituationalAwareView.mc"; @line = 318; @symbol_functiondef = [drawTimeRegion,318,13,27]; @symbol_param<0> = [dc,319,8,10]; @symbol_param<1> = [timeText,320,8,16]; @symbol_param<2> = [dawn,321,8,12]; @symbol_param<3> = [dusk,322,8,12]; @symbol_param<4> = [sunrise,323,8,15]; @symbol_param<5> = [sunset,324,8,14]; ]
+    function drawTimeRegion(dc, timeText, dawn, dusk, sunrise, sunset) {
+_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_325_6_366_4_start:
+[ "/Users/zoltanstrebely/SituationalAware/source/SituationalAwareView.mc" 327 8 ]
+        [ "_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_325_6_366_4_start" "_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_325_6_366_4_stop" ]
+        %h.1 = local;
+        symbol [ h %h.1 327 12 13 ];
+        %tmp.1 = lgetv %dc;
+        symbol [ dc %tmp.1 327 16 18 ];
+        symbol [ getHeight %tmp.2 327 19 28 ];
+        %tmp.2 = getv function %tmp.1 :getHeight;
+        %tmp.3 = invoke %tmp.1 %tmp.2();
+        lputv %h.1 %tmp.3;
+        symbol [ h %h.1 327 12 13 ];
+[ "/Users/zoltanstrebely/SituationalAware/source/SituationalAwareView.mc" 329 8 ]
+        symbol [ _displayMode %tmp.5 329 16 28 ];
+        %tmp.5 = getv ? :_displayMode;
+        push %tmp.5;
+        switch %tmp.5 @_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_329_8_365_8_switchStmtEnd;
+_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_329_8_365_8_switchStmtBegin:
+[ "/Users/zoltanstrebely/SituationalAware/source/SituationalAwareView.mc" 331 12 ]
+        %tmp.6 = dup %tmp.5;
+        symbol [ MODE_CLOCK %tmp.8 331 17 27 ];
+        %tmp.8 = getv ? :MODE_CLOCK;
+        %tmp.9 = getv function %tmp.6 :equals;
+        %tmp.10 = invoke %tmp.6 %tmp.9 (%tmp.8);
+        bt %tmp.10 @_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_331_12_340_21_switchCase;
+[ "/Users/zoltanstrebely/SituationalAware/source/SituationalAwareView.mc" 342 12 ]
+        %tmp.11 = dup %tmp.5;
+        symbol [ MODE_TWILIGHT %tmp.13 342 17 30 ];
+        %tmp.13 = getv ? :MODE_TWILIGHT;
+        %tmp.14 = getv function %tmp.11 :equals;
+        %tmp.15 = invoke %tmp.11 %tmp.14 (%tmp.13);
+        bt %tmp.15 @_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_342_12_352_21_switchCase;
+[ "/Users/zoltanstrebely/SituationalAware/source/SituationalAwareView.mc" 354 12 ]
+        %tmp.16 = dup %tmp.5;
+        symbol [ MODE_SOLAR %tmp.18 354 17 27 ];
+        %tmp.18 = getv ? :MODE_SOLAR;
+        %tmp.19 = getv function %tmp.16 :equals;
+        %tmp.20 = invoke %tmp.16 %tmp.19 (%tmp.18);
+        bt %tmp.20 @_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_354_12_364_21_switchCase;
+_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_329_8_365_8_switchStmtDefault:
+        goto @_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_329_8_365_8_defaultCodeBegin;
+_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_331_12_340_21_switchCase:
+[ "/Users/zoltanstrebely/SituationalAware/source/SituationalAwareView.mc" 333 16 ]
+        %tmp.21 = self;
+        symbol [ drawCentered %tmp.22 333 16 28 ];
+        %tmp.22 = getv function %tmp.21 :drawCentered;
+        %tmp.23 = lgetv %dc;
+        symbol [ dc %tmp.23 334 20 22 ];
+        %tmp.24 = lgetv %h.1;
+        symbol [ h %tmp.24 335 21 22 ];
+        %tmp.25 = 27;
+        %tmp.26 = mul %tmp.24 %tmp.25;
+        %tmp.27 = 100;
+        %tmp.28 = div %tmp.26 %tmp.27;
+        symbol [ Graphics %tmp.29 336 20 28 ];
+        %tmp.29 = getm $.Toybox.Graphics;
+        symbol [ FONT_NUMBER_MEDIUM %tmp.30 336 29 47 ];
+        %tmp.30 = getv %tmp.29 :FONT_NUMBER_MEDIUM;
+        %tmp.31 = lgetv %timeText;
+        symbol [ timeText %tmp.31 337 20 28 ];
+        invoke %tmp.21 %tmp.22(%tmp.23, %tmp.28, %tmp.30, %tmp.31);
+[ "/Users/zoltanstrebely/SituationalAware/source/SituationalAwareView.mc" 340 16 ]
+        goto break @_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_329_8_365_8_switchStmtEnd;
+_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_342_12_352_21_switchCase:
+[ "/Users/zoltanstrebely/SituationalAware/source/SituationalAwareView.mc" 344 16 ]
+        %tmp.32 = self;
+        symbol [ drawTimePair %tmp.33 344 16 28 ];
+        %tmp.33 = getv function %tmp.32 :drawTimePair;
+        %tmp.34 = lgetv %dc;
+        symbol [ dc %tmp.34 345 20 22 ];
+        %tmp.35 = "DAWN";
+        %tmp.36 = lgetv %dawn;
+        symbol [ dawn %tmp.36 347 20 24 ];
+        %tmp.37 = "DUSK";
+        %tmp.38 = lgetv %dusk;
+        symbol [ dusk %tmp.38 349 20 24 ];
+        invoke %tmp.32 %tmp.33(%tmp.34, %tmp.35, %tmp.36, %tmp.37, %tmp.38);
+[ "/Users/zoltanstrebely/SituationalAware/source/SituationalAwareView.mc" 352 16 ]
+        goto break @_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_329_8_365_8_switchStmtEnd;
+_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_354_12_364_21_switchCase:
+[ "/Users/zoltanstrebely/SituationalAware/source/SituationalAwareView.mc" 356 16 ]
+        %tmp.39 = self;
+        symbol [ drawTimePair %tmp.40 356 16 28 ];
+        %tmp.40 = getv function %tmp.39 :drawTimePair;
+        %tmp.41 = lgetv %dc;
+        symbol [ dc %tmp.41 357 20 22 ];
+        %tmp.42 = "RISE";
+        %tmp.43 = lgetv %sunrise;
+        symbol [ sunrise %tmp.43 359 20 27 ];
+        %tmp.44 = "SET";
+        %tmp.45 = lgetv %sunset;
+        symbol [ sunset %tmp.45 361 20 26 ];
+        invoke %tmp.39 %tmp.40(%tmp.41, %tmp.42, %tmp.43, %tmp.44, %tmp.45);
+[ "/Users/zoltanstrebely/SituationalAware/source/SituationalAwareView.mc" 364 16 ]
+        goto break @_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_329_8_365_8_switchStmtEnd;
+_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_329_8_365_8_defaultCodeBegin:
+_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_329_8_365_8_switchStmtEnd:
+        pop;
+_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_325_6_366_4_stop:
+    }
+    [ @file = "/Users/zoltanstrebely/SituationalAware/source/SituationalAwareView.mc"; @line = 372; @symbol_functiondef = [drawTimePair,372,13,25]; @symbol_param<0> = [dc,373,8,10]; @symbol_param<1> = [leftLabel,374,8,17]; @symbol_param<2> = [leftValue,375,8,17]; @symbol_param<3> = [rightLabel,376,8,18]; @symbol_param<4> = [rightValue,377,8,18]; ]
+    function drawTimePair(dc, leftLabel, leftValue, rightLabel, rightValue) {
+_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_378_6_417_4_start:
+[ "/Users/zoltanstrebely/SituationalAware/source/SituationalAwareView.mc" 380 8 ]
+        [ "_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_378_6_417_4_start" "_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_378_6_417_4_stop" ]
+        %w.1 = local;
+        symbol [ w %w.1 380 12 13 ];
+        %tmp.1 = lgetv %dc;
+        symbol [ dc %tmp.1 380 16 18 ];
+        symbol [ getWidth %tmp.2 380 19 27 ];
+        %tmp.2 = getv function %tmp.1 :getWidth;
+        %tmp.3 = invoke %tmp.1 %tmp.2();
+        lputv %w.1 %tmp.3;
+        symbol [ w %w.1 380 12 13 ];
+[ "/Users/zoltanstrebely/SituationalAware/source/SituationalAwareView.mc" 381 8 ]
+        [ "_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_378_6_417_4_start" "_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_378_6_417_4_stop" ]
+        %h.2 = local;
+        symbol [ h %h.2 381 12 13 ];
+        %tmp.4 = lgetv %dc;
+        symbol [ dc %tmp.4 381 16 18 ];
+        symbol [ getHeight %tmp.5 381 19 28 ];
+        %tmp.5 = getv function %tmp.4 :getHeight;
+        %tmp.6 = invoke %tmp.4 %tmp.5();
+        lputv %h.2 %tmp.6;
+        symbol [ h %h.2 381 12 13 ];
+[ "/Users/zoltanstrebely/SituationalAware/source/SituationalAwareView.mc" 383 8 ]
+        [ "_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_378_6_417_4_start" "_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_378_6_417_4_stop" ]
+        %left.3 = local;
+        symbol [ left %left.3 383 12 16 ];
+        %tmp.7 = lgetv %w.1;
+        symbol [ w %tmp.7 383 20 21 ];
+        %tmp.8 = 30;
+        %tmp.9 = mul %tmp.7 %tmp.8;
+        %tmp.10 = 100;
+        %tmp.11 = div %tmp.9 %tmp.10;
+        lputv %left.3 %tmp.11;
+        symbol [ left %left.3 383 12 16 ];
+[ "/Users/zoltanstrebely/SituationalAware/source/SituationalAwareView.mc" 384 8 ]
+        [ "_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_378_6_417_4_start" "_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_378_6_417_4_stop" ]
+        %right.4 = local;
+        symbol [ right %right.4 384 12 17 ];
+        %tmp.12 = lgetv %w.1;
+        symbol [ w %tmp.12 384 21 22 ];
+        %tmp.13 = 70;
+        %tmp.14 = mul %tmp.12 %tmp.13;
+        %tmp.15 = 100;
+        %tmp.16 = div %tmp.14 %tmp.15;
+        lputv %right.4 %tmp.16;
+        symbol [ right %right.4 384 12 17 ];
+[ "/Users/zoltanstrebely/SituationalAware/source/SituationalAwareView.mc" 386 8 ]
+        %tmp.17 = self;
+        symbol [ drawText %tmp.18 386 8 16 ];
+        %tmp.18 = getv function %tmp.17 :drawText;
+        %tmp.19 = lgetv %dc;
+        symbol [ dc %tmp.19 387 12 14 ];
+        %tmp.20 = lgetv %left.3;
+        symbol [ left %tmp.20 388 12 16 ];
+        %tmp.21 = lgetv %h.2;
+        symbol [ h %tmp.21 389 13 14 ];
+        %tmp.22 = 21;
+        %tmp.23 = mul %tmp.21 %tmp.22;
+        %tmp.24 = 100;
+        %tmp.25 = div %tmp.23 %tmp.24;
+        symbol [ Graphics %tmp.26 390 12 20 ];
+        %tmp.26 = getm $.Toybox.Graphics;
+        symbol [ FONT_XTINY %tmp.27 390 21 31 ];
+        %tmp.27 = getv %tmp.26 :FONT_XTINY;
+        %tmp.28 = lgetv %leftLabel;
+        symbol [ leftLabel %tmp.28 391 12 21 ];
+        invoke %tmp.17 %tmp.18(%tmp.19, %tmp.20, %tmp.25, %tmp.27, %tmp.28);
+[ "/Users/zoltanstrebely/SituationalAware/source/SituationalAwareView.mc" 394 8 ]
+        %tmp.29 = self;
+        symbol [ drawText %tmp.30 394 8 16 ];
+        %tmp.30 = getv function %tmp.29 :drawText;
+        %tmp.31 = lgetv %dc;
+        symbol [ dc %tmp.31 395 12 14 ];
+        %tmp.32 = lgetv %right.4;
+        symbol [ right %tmp.32 396 12 17 ];
+        %tmp.33 = lgetv %h.2;
+        symbol [ h %tmp.33 397 13 14 ];
+        %tmp.34 = 21;
+        %tmp.35 = mul %tmp.33 %tmp.34;
+        %tmp.36 = 100;
+        %tmp.37 = div %tmp.35 %tmp.36;
+        symbol [ Graphics %tmp.38 398 12 20 ];
+        %tmp.38 = getm $.Toybox.Graphics;
+        symbol [ FONT_XTINY %tmp.39 398 21 31 ];
+        %tmp.39 = getv %tmp.38 :FONT_XTINY;
+        %tmp.40 = lgetv %rightLabel;
+        symbol [ rightLabel %tmp.40 399 12 22 ];
+        invoke %tmp.29 %tmp.30(%tmp.31, %tmp.32, %tmp.37, %tmp.39, %tmp.40);
+[ "/Users/zoltanstrebely/SituationalAware/source/SituationalAwareView.mc" 402 8 ]
+        %tmp.41 = self;
+        symbol [ drawText %tmp.42 402 8 16 ];
+        %tmp.42 = getv function %tmp.41 :drawText;
+        %tmp.43 = lgetv %dc;
+        symbol [ dc %tmp.43 403 12 14 ];
+        %tmp.44 = lgetv %left.3;
+        symbol [ left %tmp.44 404 12 16 ];
+        %tmp.45 = lgetv %h.2;
+        symbol [ h %tmp.45 405 13 14 ];
+        %tmp.46 = 30;
+        %tmp.47 = mul %tmp.45 %tmp.46;
+        %tmp.48 = 100;
+        %tmp.49 = div %tmp.47 %tmp.48;
+        symbol [ Graphics %tmp.50 406 12 20 ];
+        %tmp.50 = getm $.Toybox.Graphics;
+        symbol [ FONT_MEDIUM %tmp.51 406 21 32 ];
+        %tmp.51 = getv %tmp.50 :FONT_MEDIUM;
+        %tmp.52 = lgetv %leftValue;
+        symbol [ leftValue %tmp.52 407 12 21 ];
+        invoke %tmp.41 %tmp.42(%tmp.43, %tmp.44, %tmp.49, %tmp.51, %tmp.52);
+[ "/Users/zoltanstrebely/SituationalAware/source/SituationalAwareView.mc" 410 8 ]
+        %tmp.53 = self;
+        symbol [ drawText %tmp.54 410 8 16 ];
+        %tmp.54 = getv function %tmp.53 :drawText;
+        %tmp.55 = lgetv %dc;
+        symbol [ dc %tmp.55 411 12 14 ];
+        %tmp.56 = lgetv %right.4;
+        symbol [ right %tmp.56 412 12 17 ];
+        %tmp.57 = lgetv %h.2;
+        symbol [ h %tmp.57 413 13 14 ];
+        %tmp.58 = 30;
+        %tmp.59 = mul %tmp.57 %tmp.58;
+        %tmp.60 = 100;
+        %tmp.61 = div %tmp.59 %tmp.60;
+        symbol [ Graphics %tmp.62 414 12 20 ];
+        %tmp.62 = getm $.Toybox.Graphics;
+        symbol [ FONT_MEDIUM %tmp.63 414 21 32 ];
+        %tmp.63 = getv %tmp.62 :FONT_MEDIUM;
+        %tmp.64 = lgetv %rightValue;
+        symbol [ rightValue %tmp.64 415 12 22 ];
+        invoke %tmp.53 %tmp.54(%tmp.55, %tmp.56, %tmp.61, %tmp.63, %tmp.64);
+_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_378_6_417_4_stop:
+    }
+    [ @file = "/Users/zoltanstrebely/SituationalAware/source/SituationalAwareView.mc"; @line = 423; @symbol_functiondef = [drawLunarRegion,423,13,28]; @symbol_param<0> = [dc,424,8,10]; @symbol_param<1> = [moonrise,425,8,16]; @symbol_param<2> = [moonset,426,8,15]; @symbol_param<3> = [phase,427,8,13]; ]
+    function drawLunarRegion(dc, moonrise, moonset, phase) {
+_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_428_6_485_4_start:
+[ "/Users/zoltanstrebely/SituationalAware/source/SituationalAwareView.mc" 430 8 ]
+        [ "_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_428_6_485_4_start" "_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_428_6_485_4_stop" ]
+        %w.1 = local;
+        symbol [ w %w.1 430 12 13 ];
+        %tmp.1 = lgetv %dc;
+        symbol [ dc %tmp.1 430 16 18 ];
+        symbol [ getWidth %tmp.2 430 19 27 ];
+        %tmp.2 = getv function %tmp.1 :getWidth;
+        %tmp.3 = invoke %tmp.1 %tmp.2();
+        lputv %w.1 %tmp.3;
+        symbol [ w %w.1 430 12 13 ];
+[ "/Users/zoltanstrebely/SituationalAware/source/SituationalAwareView.mc" 431 8 ]
+        [ "_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_428_6_485_4_start" "_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_428_6_485_4_stop" ]
+        %h.2 = local;
+        symbol [ h %h.2 431 12 13 ];
+        %tmp.4 = lgetv %dc;
+        symbol [ dc %tmp.4 431 16 18 ];
+        symbol [ getHeight %tmp.5 431 19 28 ];
+        %tmp.5 = getv function %tmp.4 :getHeight;
+        %tmp.6 = invoke %tmp.4 %tmp.5();
+        lputv %h.2 %tmp.6;
+        symbol [ h %h.2 431 12 13 ];
+[ "/Users/zoltanstrebely/SituationalAware/source/SituationalAwareView.mc" 433 8 ]
+        [ "_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_428_6_485_4_start" "_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_428_6_485_4_stop" ]
+        %left.3 = local;
+        symbol [ left %left.3 433 12 16 ];
+        %tmp.7 = lgetv %w.1;
+        symbol [ w %tmp.7 433 20 21 ];
+        %tmp.8 = 25;
+        %tmp.9 = mul %tmp.7 %tmp.8;
+        %tmp.10 = 100;
+        %tmp.11 = div %tmp.9 %tmp.10;
+        lputv %left.3 %tmp.11;
+        symbol [ left %left.3 433 12 16 ];
+[ "/Users/zoltanstrebely/SituationalAware/source/SituationalAwareView.mc" 434 8 ]
+        [ "_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_428_6_485_4_start" "_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_428_6_485_4_stop" ]
+        %right.4 = local;
+        symbol [ right %right.4 434 12 17 ];
+        %tmp.12 = lgetv %w.1;
+        symbol [ w %tmp.12 434 21 22 ];
+        %tmp.13 = 75;
+        %tmp.14 = mul %tmp.12 %tmp.13;
+        %tmp.15 = 100;
+        %tmp.16 = div %tmp.14 %tmp.15;
+        lputv %right.4 %tmp.16;
+        symbol [ right %right.4 434 12 17 ];
+[ "/Users/zoltanstrebely/SituationalAware/source/SituationalAwareView.mc" 438 8 ]
+        %tmp.17 = self;
+        symbol [ drawText %tmp.18 438 8 16 ];
+        %tmp.18 = getv function %tmp.17 :drawText;
+        %tmp.19 = lgetv %dc;
+        symbol [ dc %tmp.19 439 12 14 ];
+        %tmp.20 = lgetv %left.3;
+        symbol [ left %tmp.20 440 12 16 ];
+        %tmp.21 = lgetv %h.2;
+        symbol [ h %tmp.21 441 13 14 ];
+        %tmp.22 = 65;
+        %tmp.23 = mul %tmp.21 %tmp.22;
+        %tmp.24 = 100;
+        %tmp.25 = div %tmp.23 %tmp.24;
+        symbol [ Graphics %tmp.26 442 12 20 ];
+        %tmp.26 = getm $.Toybox.Graphics;
+        symbol [ FONT_XTINY %tmp.27 442 21 31 ];
+        %tmp.27 = getv %tmp.26 :FONT_XTINY;
+        %tmp.28 = "MOONRISE";
+        invoke %tmp.17 %tmp.18(%tmp.19, %tmp.20, %tmp.25, %tmp.27, %tmp.28);
+[ "/Users/zoltanstrebely/SituationalAware/source/SituationalAwareView.mc" 448 8 ]
+        %tmp.29 = self;
+        symbol [ drawText %tmp.30 448 8 16 ];
+        %tmp.30 = getv function %tmp.29 :drawText;
+        %tmp.31 = lgetv %dc;
+        symbol [ dc %tmp.31 449 12 14 ];
+        %tmp.32 = lgetv %right.4;
+        symbol [ right %tmp.32 450 12 17 ];
+        %tmp.33 = lgetv %h.2;
+        symbol [ h %tmp.33 451 13 14 ];
+        %tmp.34 = 65;
+        %tmp.35 = mul %tmp.33 %tmp.34;
+        %tmp.36 = 100;
+        %tmp.37 = div %tmp.35 %tmp.36;
+        symbol [ Graphics %tmp.38 452 12 20 ];
+        %tmp.38 = getm $.Toybox.Graphics;
+        symbol [ FONT_XTINY %tmp.39 452 21 31 ];
+        %tmp.39 = getv %tmp.38 :FONT_XTINY;
+        %tmp.40 = "MOONSET";
+        invoke %tmp.29 %tmp.30(%tmp.31, %tmp.32, %tmp.37, %tmp.39, %tmp.40);
+[ "/Users/zoltanstrebely/SituationalAware/source/SituationalAwareView.mc" 458 8 ]
+        %tmp.41 = self;
+        symbol [ drawText %tmp.42 458 8 16 ];
+        %tmp.42 = getv function %tmp.41 :drawText;
+        %tmp.43 = lgetv %dc;
+        symbol [ dc %tmp.43 459 12 14 ];
+        %tmp.44 = lgetv %left.3;
+        symbol [ left %tmp.44 460 12 16 ];
+        %tmp.45 = lgetv %h.2;
+        symbol [ h %tmp.45 461 13 14 ];
+        %tmp.46 = 73;
+        %tmp.47 = mul %tmp.45 %tmp.46;
+        %tmp.48 = 100;
+        %tmp.49 = div %tmp.47 %tmp.48;
+        symbol [ Graphics %tmp.50 462 12 20 ];
+        %tmp.50 = getm $.Toybox.Graphics;
+        symbol [ FONT_SMALL %tmp.51 462 21 31 ];
+        %tmp.51 = getv %tmp.50 :FONT_SMALL;
+        %tmp.52 = lgetv %moonrise;
+        symbol [ moonrise %tmp.52 463 12 20 ];
+        invoke %tmp.41 %tmp.42(%tmp.43, %tmp.44, %tmp.49, %tmp.51, %tmp.52);
+[ "/Users/zoltanstrebely/SituationalAware/source/SituationalAwareView.mc" 468 8 ]
+        %tmp.53 = self;
+        symbol [ drawText %tmp.54 468 8 16 ];
+        %tmp.54 = getv function %tmp.53 :drawText;
+        %tmp.55 = lgetv %dc;
+        symbol [ dc %tmp.55 469 12 14 ];
+        %tmp.56 = lgetv %right.4;
+        symbol [ right %tmp.56 470 12 17 ];
+        %tmp.57 = lgetv %h.2;
+        symbol [ h %tmp.57 471 13 14 ];
+        %tmp.58 = 73;
+        %tmp.59 = mul %tmp.57 %tmp.58;
+        %tmp.60 = 100;
+        %tmp.61 = div %tmp.59 %tmp.60;
+        symbol [ Graphics %tmp.62 472 12 20 ];
+        %tmp.62 = getm $.Toybox.Graphics;
+        symbol [ FONT_SMALL %tmp.63 472 21 31 ];
+        %tmp.63 = getv %tmp.62 :FONT_SMALL;
+        %tmp.64 = lgetv %moonset;
+        symbol [ moonset %tmp.64 473 12 19 ];
+        invoke %tmp.53 %tmp.54(%tmp.55, %tmp.56, %tmp.61, %tmp.63, %tmp.64);
+[ "/Users/zoltanstrebely/SituationalAware/source/SituationalAwareView.mc" 478 8 ]
+        %tmp.65 = self;
+        symbol [ drawMoonPhase %tmp.66 478 8 21 ];
+        %tmp.66 = getv function %tmp.65 :drawMoonPhase;
+        %tmp.67 = lgetv %dc;
+        symbol [ dc %tmp.67 479 12 14 ];
+        %tmp.68 = lgetv %w.1;
+        symbol [ w %tmp.68 480 12 13 ];
+        %tmp.69 = 2;
+        %tmp.70 = div %tmp.68 %tmp.69;
+        %tmp.71 = lgetv %h.2;
+        symbol [ h %tmp.71 481 13 14 ];
+        %tmp.72 = 69;
+        %tmp.73 = mul %tmp.71 %tmp.72;
+        %tmp.74 = 100;
+        %tmp.75 = div %tmp.73 %tmp.74;
+        %tmp.76 = lgetv %w.1;
+        symbol [ w %tmp.76 482 13 14 ];
+        %tmp.77 = 6;
+        %tmp.78 = mul %tmp.76 %tmp.77;
+        %tmp.79 = 100;
+        %tmp.80 = div %tmp.78 %tmp.79;
+        %tmp.81 = lgetv %phase;
+        symbol [ phase %tmp.81 483 12 17 ];
+        invoke %tmp.65 %tmp.66(%tmp.67, %tmp.70, %tmp.75, %tmp.80, %tmp.81);
+_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_428_6_485_4_stop:
+    }
+    [ @file = "/Users/zoltanstrebely/SituationalAware/source/SituationalAwareView.mc"; @line = 491; @symbol_functiondef = [drawMoonPhase,491,13,26]; @symbol_param<0> = [dc,492,8,10]; @symbol_param<1> = [cx,493,8,10]; @symbol_param<2> = [cy,494,8,10]; @symbol_param<3> = [radius,495,8,14]; @symbol_param<4> = [phase,496,8,13]; ]
+    function drawMoonPhase(dc, cx, cy, radius, phase) {
+_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_497_6_553_4_start:
+[ "/Users/zoltanstrebely/SituationalAware/source/SituationalAwareView.mc" 499 8 ]
+        [ "_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_497_6_553_4_start" "_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_497_6_553_4_stop" ]
+        %angle.1 = local;
+        symbol [ angle %angle.1 499 12 17 ];
+        %tmp.1 = lgetv %phase;
+        symbol [ phase %tmp.1 499 20 25 ];
+        %tmp.2 = 2.0;
+        %tmp.3 = mul %tmp.1 %tmp.2;
+        symbol [ Math %tmp.4 499 34 38 ];
+        %tmp.4 = getm $.Toybox.Math;
+        symbol [ PI %tmp.5 499 39 41 ];
+        %tmp.5 = getv %tmp.4 :PI;
+        %tmp.6 = mul %tmp.3 %tmp.5;
+        lputv %angle.1 %tmp.6;
+        symbol [ angle %angle.1 499 12 17 ];
+[ "/Users/zoltanstrebely/SituationalAware/source/SituationalAwareView.mc" 500 8 ]
+        [ "_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_497_6_553_4_start" "_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_497_6_553_4_stop" ]
+        %shadow.2 = local;
+        symbol [ shadow %shadow.2 500 12 18 ];
+        symbol [ Math %tmp.7 500 21 25 ];
+        %tmp.7 = getm $.Toybox.Math;
+        symbol [ cos %tmp.8 500 26 29 ];
+        %tmp.8 = getv function %tmp.7 :cos;
+        %tmp.9 = lgetv %angle.1;
+        symbol [ angle %tmp.9 500 30 35 ];
+        %tmp.10 = invoke %tmp.7 %tmp.8(%tmp.9);
+        lputv %shadow.2 %tmp.10;
+        symbol [ shadow %shadow.2 500 12 18 ];
+[ "/Users/zoltanstrebely/SituationalAware/source/SituationalAwareView.mc" 501 8 ]
+        [ "_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_497_6_553_4_start" "_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_497_6_553_4_stop" ]
+        %waxing.3 = local;
+        symbol [ waxing %waxing.3 501 12 18 ];
+        %tmp.11 = lgetv %phase;
+        symbol [ phase %tmp.11 501 21 26 ];
+        %tmp.12 = 0.5;
+        %tmp.13 = lt %tmp.11 %tmp.12;
+        lputv %waxing.3 %tmp.13;
+        symbol [ waxing %waxing.3 501 12 18 ];
+[ "/Users/zoltanstrebely/SituationalAware/source/SituationalAwareView.mc" 505 8 ]
+        %tmp.14 = lgetv %dc;
+        symbol [ dc %tmp.14 505 8 10 ];
+        symbol [ setColor %tmp.15 505 11 19 ];
+        %tmp.15 = getv function %tmp.14 :setColor;
+        symbol [ Graphics %tmp.16 506 12 20 ];
+        %tmp.16 = getm $.Toybox.Graphics;
+        symbol [ COLOR_BLACK %tmp.17 506 21 32 ];
+        %tmp.17 = getv %tmp.16 :COLOR_BLACK;
+        symbol [ Graphics %tmp.18 507 12 20 ];
+        %tmp.18 = getm $.Toybox.Graphics;
+        symbol [ COLOR_TRANSPARENT %tmp.19 507 21 38 ];
+        %tmp.19 = getv %tmp.18 :COLOR_TRANSPARENT;
+        invoke %tmp.14 %tmp.15(%tmp.17, %tmp.19);
+[ "/Users/zoltanstrebely/SituationalAware/source/SituationalAwareView.mc" 510 8 ]
+        %tmp.20 = lgetv %dc;
+        symbol [ dc %tmp.20 510 8 10 ];
+        symbol [ fillCircle %tmp.21 510 11 21 ];
+        %tmp.21 = getv function %tmp.20 :fillCircle;
+        %tmp.22 = lgetv %cx;
+        symbol [ cx %tmp.22 510 22 24 ];
+        %tmp.23 = lgetv %cy;
+        symbol [ cy %tmp.23 510 26 28 ];
+        %tmp.24 = lgetv %radius;
+        symbol [ radius %tmp.24 510 30 36 ];
+        invoke %tmp.20 %tmp.21(%tmp.22, %tmp.23, %tmp.24);
+[ "/Users/zoltanstrebely/SituationalAware/source/SituationalAwareView.mc" 514 8 ]
+        %tmp.25 = lgetv %dc;
+        symbol [ dc %tmp.25 514 8 10 ];
+        symbol [ setColor %tmp.26 514 11 19 ];
+        %tmp.26 = getv function %tmp.25 :setColor;
+        symbol [ Graphics %tmp.27 515 12 20 ];
+        %tmp.27 = getm $.Toybox.Graphics;
+        symbol [ COLOR_WHITE %tmp.28 515 21 32 ];
+        %tmp.28 = getv %tmp.27 :COLOR_WHITE;
+        symbol [ Graphics %tmp.29 516 12 20 ];
+        %tmp.29 = getm $.Toybox.Graphics;
+        symbol [ COLOR_TRANSPARENT %tmp.30 516 21 38 ];
+        %tmp.30 = getv %tmp.29 :COLOR_TRANSPARENT;
+        invoke %tmp.25 %tmp.26(%tmp.28, %tmp.30);
+[ "/Users/zoltanstrebely/SituationalAware/source/SituationalAwareView.mc" 519 8 ]
+        for @_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_519_8_548_8_for_test @_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_519_8_548_8_for_incr @_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_519_8_548_8_for_end;
+_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_519_8_548_8_for_init:
+        [ "_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_519_8_548_8_for_begin" "_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_519_8_548_8_for_end" ]
+        %y.4 = local;
+        symbol [ y %y.4 519 17 18 ];
+        %tmp.31 = lgetv %radius;
+        symbol [ radius %tmp.31 519 22 28 ];
+        %tmp.32 = sub 0 %tmp.31;
+        lputv %y.4 %tmp.32;
+        symbol [ y %y.4 519 17 18 ];
+_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_519_8_548_8_for_test:
+        %tmp.33 = lgetv %y.4;
+        symbol [ y %tmp.33 519 30 31 ];
+        %tmp.34 = lgetv %radius;
+        symbol [ radius %tmp.34 519 35 41 ];
+        %tmp.35 = lte %tmp.33 %tmp.34;
+        bf %tmp.35 @_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_519_8_548_8_for_end;
+_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_519_8_548_8_for_begin:
+_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_519_48_548_8_start:
+[ "/Users/zoltanstrebely/SituationalAware/source/SituationalAwareView.mc" 521 12 ]
+        [ "_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_519_48_548_8_start" "_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_519_48_548_8_stop" ]
+        %halfWidth.5 = local;
+        symbol [ halfWidth %halfWidth.5 521 16 25 ];
+        symbol [ Math %tmp.36 521 28 32 ];
+        %tmp.36 = getm $.Toybox.Math;
+        symbol [ sqrt %tmp.37 521 33 37 ];
+        %tmp.37 = getv function %tmp.36 :sqrt;
+        %tmp.38 = lgetv %radius;
+        symbol [ radius %tmp.38 522 16 22 ];
+        %tmp.39 = lgetv %radius;
+        symbol [ radius %tmp.39 522 25 31 ];
+        %tmp.40 = mul %tmp.38 %tmp.39;
+        %tmp.41 = lgetv %y.4;
+        symbol [ y %tmp.41 522 34 35 ];
+        %tmp.42 = lgetv %y.4;
+        symbol [ y %tmp.42 522 38 39 ];
+        %tmp.43 = mul %tmp.41 %tmp.42;
+        %tmp.44 = sub %tmp.40 %tmp.43;
+        %tmp.45 = invoke %tmp.36 %tmp.37(%tmp.44);
+        lputv %halfWidth.5 %tmp.45;
+        symbol [ halfWidth %halfWidth.5 521 16 25 ];
+[ "/Users/zoltanstrebely/SituationalAware/source/SituationalAwareView.mc" 525 12 ]
+        [ "_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_519_48_548_8_start" "_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_519_48_548_8_stop" ]
+        %x1.6 = local;
+        symbol [ x1 %x1.6 525 16 18 ];
+[ "/Users/zoltanstrebely/SituationalAware/source/SituationalAwareView.mc" 526 12 ]
+        [ "_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_519_48_548_8_start" "_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_519_48_548_8_stop" ]
+        %x2.7 = local;
+        symbol [ x2 %x2.7 526 16 18 ];
+[ "/Users/zoltanstrebely/SituationalAware/source/SituationalAwareView.mc" 528 12 ]
+_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_528_12_537_12_if_stmt:
+        %tmp.46 = lgetv %waxing.3;
+        symbol [ waxing %tmp.46 528 16 22 ];
+        bf %tmp.46 @_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_528_12_537_12_if_else_false;
+_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_528_12_537_12_if_true:
+_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_528_24_533_12_start:
+[ "/Users/zoltanstrebely/SituationalAware/source/SituationalAwareView.mc" 530 16 ]
+        %tmp.47 = lgetv %shadow.2;
+        symbol [ shadow %tmp.47 530 21 27 ];
+        %tmp.48 = lgetv %halfWidth.5;
+        symbol [ halfWidth %tmp.48 530 30 39 ];
+        %tmp.49 = mul %tmp.47 %tmp.48;
+        lputv %x1.6 %tmp.49;
+        symbol [ x1 %x1.6 530 16 18 ];
+[ "/Users/zoltanstrebely/SituationalAware/source/SituationalAwareView.mc" 531 16 ]
+        %tmp.50 = lgetv %halfWidth.5;
+        symbol [ halfWidth %tmp.50 531 21 30 ];
+        lputv %x2.7 %tmp.50;
+        symbol [ x2 %x2.7 531 16 18 ];
+_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_528_24_533_12_stop:
+        goto @_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_528_12_537_12_if_end;
+_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_528_12_537_12_if_else_false:
+_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_533_19_537_12_start:
+[ "/Users/zoltanstrebely/SituationalAware/source/SituationalAwareView.mc" 535 16 ]
+        %tmp.51 = lgetv %halfWidth.5;
+        symbol [ halfWidth %tmp.51 535 22 31 ];
+        %tmp.52 = sub 0 %tmp.51;
+        lputv %x1.6 %tmp.52;
+        symbol [ x1 %x1.6 535 16 18 ];
+[ "/Users/zoltanstrebely/SituationalAware/source/SituationalAwareView.mc" 536 16 ]
+        %tmp.53 = lgetv %shadow.2;
+        symbol [ shadow %tmp.53 536 22 28 ];
+        %tmp.54 = sub 0 %tmp.53;
+        %tmp.55 = lgetv %halfWidth.5;
+        symbol [ halfWidth %tmp.55 536 31 40 ];
+        %tmp.56 = mul %tmp.54 %tmp.55;
+        lputv %x2.7 %tmp.56;
+        symbol [ x2 %x2.7 536 16 18 ];
+_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_533_19_537_12_stop:
+_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_528_12_537_12_if_end:
+[ "/Users/zoltanstrebely/SituationalAware/source/SituationalAwareView.mc" 539 12 ]
+_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_539_12_547_12_if_stmt:
+        %tmp.57 = lgetv %x2.7;
+        symbol [ x2 %tmp.57 539 16 18 ];
+        %tmp.58 = lgetv %x1.6;
+        symbol [ x1 %tmp.58 539 21 23 ];
+        %tmp.59 = sub %tmp.57 %tmp.58;
+        %tmp.60 = 1.0;
+        %tmp.61 = gte %tmp.59 %tmp.60;
+        bf %tmp.61 @_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_539_12_547_12_if_end;
+_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_539_12_547_12_if_true:
+_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_539_32_547_12_start:
+[ "/Users/zoltanstrebely/SituationalAware/source/SituationalAwareView.mc" 541 16 ]
+        %tmp.62 = lgetv %dc;
+        symbol [ dc %tmp.62 541 16 18 ];
+        symbol [ drawLine %tmp.63 541 19 27 ];
+        %tmp.63 = getv function %tmp.62 :drawLine;
+        %tmp.64 = lgetv %cx;
+        symbol [ cx %tmp.64 542 20 22 ];
+        %tmp.65 = lgetv %x1.6;
+        symbol [ x1 %tmp.65 542 25 27 ];
+        symbol [ toNumber %tmp.66 542 28 36 ];
+        %tmp.66 = getv function %tmp.65 :toNumber;
+        %tmp.67 = invoke %tmp.65 %tmp.66();
+        %tmp.68 = add %tmp.64 %tmp.67;
+        %tmp.69 = lgetv %cy;
+        symbol [ cy %tmp.69 543 20 22 ];
+        %tmp.70 = lgetv %y.4;
+        symbol [ y %tmp.70 543 25 26 ];
+        %tmp.71 = add %tmp.69 %tmp.70;
+        %tmp.72 = lgetv %cx;
+        symbol [ cx %tmp.72 544 20 22 ];
+        %tmp.73 = lgetv %x2.7;
+        symbol [ x2 %tmp.73 544 25 27 ];
+        symbol [ toNumber %tmp.74 544 28 36 ];
+        %tmp.74 = getv function %tmp.73 :toNumber;
+        %tmp.75 = invoke %tmp.73 %tmp.74();
+        %tmp.76 = add %tmp.72 %tmp.75;
+        %tmp.77 = lgetv %cy;
+        symbol [ cy %tmp.77 545 20 22 ];
+        %tmp.78 = lgetv %y.4;
+        symbol [ y %tmp.78 545 25 26 ];
+        %tmp.79 = add %tmp.77 %tmp.78;
+        invoke %tmp.62 %tmp.63(%tmp.68, %tmp.71, %tmp.76, %tmp.79);
+_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_539_32_547_12_stop:
+        goto @_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_539_12_547_12_if_end;
+_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_539_12_547_12_if_end:
+_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_519_48_548_8_stop:
+_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_519_8_548_8_for_incr:
+[ "/Users/zoltanstrebely/SituationalAware/source/SituationalAwareView.mc" 519 ]
+        %tmp.82 = lgetv %y.4;
+        symbol [ y %tmp.82 519 43 44 ];
+        %tmp.83 = add %tmp.82 1;
+        lputv %y.4 %tmp.83;
+        symbol [ y %y.4 519 43 44 ];
+        goto @_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_519_8_548_8_for_test;
+_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_519_8_548_8_for_end:
+[ "/Users/zoltanstrebely/SituationalAware/source/SituationalAwareView.mc" 552 8 ]
+        %tmp.84 = lgetv %dc;
+        symbol [ dc %tmp.84 552 8 10 ];
+        symbol [ drawCircle %tmp.85 552 11 21 ];
+        %tmp.85 = getv function %tmp.84 :drawCircle;
+        %tmp.86 = lgetv %cx;
+        symbol [ cx %tmp.86 552 22 24 ];
+        %tmp.87 = lgetv %cy;
+        symbol [ cy %tmp.87 552 26 28 ];
+        %tmp.88 = lgetv %radius;
+        symbol [ radius %tmp.88 552 30 36 ];
+        invoke %tmp.84 %tmp.85(%tmp.86, %tmp.87, %tmp.88);
+_Users_zoltanstrebely_SituationalAware_source_SituationalAwareView_mc_497_6_553_4_stop:
+    }
+}
+[ @file = "/Users/zoltanstrebely/SituationalAware/source/SituationalAwareView.mc"; @line = 2; ]
+<init> {
+}
