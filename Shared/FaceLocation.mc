@@ -26,12 +26,19 @@ class FaceLocation {
         if (_saved == null || seconds < _saved[2] || seconds - _saved[2] >= 3600 ||
                 (seconds - _saved[2] >= 60 &&
                  (d[0] != _saved[0] || d[1] != _saved[1]))) {
-            _saved = [d[0], d[1], seconds];
-            try {
-                Storage.setValue(CACHE_KEY, _saved);
-            } catch (e) {
-                // The in-memory fix remains usable if storage is full.
-            }
+            saveFix(location, seconds);
+        }
+    }
+
+    function saveFix(location as Position.Location, seconds) {
+        var d = location.toDegrees();
+        _saved = [d[0], d[1], seconds];
+        try {
+            Storage.setValue(CACHE_KEY, _saved);
+            return true;
+        } catch (e) {
+            // The in-memory fix remains usable if storage is full.
+            return false;
         }
     }
 

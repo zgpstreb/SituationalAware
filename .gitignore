@@ -1,0 +1,6 @@
+/WatchFace/bin/
+/Widget/bin/
+/deploy/
+*.der
+*.pem
+*.iq

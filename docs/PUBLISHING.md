@@ -32,7 +32,7 @@ See [Garmin’s onboarding guide](https://developer.garmin.com/connect-iq/moneti
 
 ## 3. Prepare the release
 
-- [ ] Keep the existing application ID in [manifest.xml](manifest.xml) and securely back up the original signing key outside the repository. Use that same identity for updates.
+- [ ] Keep the existing application ID in [manifest.xml](../WatchFace/manifest.xml) and securely back up the original signing key outside the repository. Use that same identity for updates.
 - [ ] Verify the current targets, **fēnix 8 AMOLED 47 mm** (`fenix847mm`) and **fēnix 8 Solar 51 mm** (`fenix8solar51mm`). The manifest requires Connect IQ API 6.0.3. Check the store’s generated compatibility list before advertising other models.
 - [ ] Follow [DEPLOYMENT.md](DEPLOYMENT.md) for private testing. Check both screen types, long presses, battery use, readability in low power mode, missing sensor samples and unavailable location. Test on physical watches where possible.
 - [ ] Check the launcher icon at each target size. Verify that every setting exposed to customers works or remove unused settings before release.
@@ -41,7 +41,7 @@ See [Garmin’s onboarding guide](https://developer.garmin.com/connect-iq/moneti
 
 ## 4. Export and submit the paid watch face
 
-1. Open the folder containing `monkey.jungle` in VS Code. Confirm **Monkey C: Developer Key Path** points to your original signing key.
+1. Open the `WatchFace` folder containing `monkey.jungle` in VS Code. Confirm **Monkey C: Developer Key Path** points to your original signing key.
 2. Press **Ctrl+Shift+P** and run **Monkey C: Export Project**. Check the supported products and languages, choose an output folder and finish the wizard.
 3. Locate the exported **`.iq` package**. It contains the builds for the supported products. Keep the individual `.prg` files for USB testing.
 4. In the dashboard, choose **Upload an App** or follow [Garmin’s submission page](https://developer.garmin.com/connect-iq/submit-an-app/). Upload the `.iq` file.

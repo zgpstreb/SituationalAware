@@ -1,0 +1,7 @@
+{
+    "folders": [
+        { "name": "SituationalAware", "path": ".." },
+        { "name": "Explorer", "path": "../../Widget" }
+    ],
+    "settings": {}
+}

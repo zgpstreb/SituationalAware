@@ -56,12 +56,12 @@ The watch face stores one watch location and a timestamp locally for fallback. I
 
 ## Deploy future changes
 
-1. Open the project folder containing `manifest.xml` in VS Code.
+1. Open the `WatchFace` folder containing `manifest.xml` in VS Code.
 2. Press **Ctrl+Shift+P** and run **Monkey C: Build for Device**.
 3. Choose your watch model, select **Release**, and save the output in the matching folder under `deploy`.
 4. After the build succeeds, repeat the USB transfer and check the gestures.
 
-For signing key or SDK setup, see the [Windows setup guide](source/WINDOWS-VSCODE.md).
+For signing key or SDK setup, see the [Windows setup guide](WINDOWS-VSCODE.md).
 
 ## Garmin references
 
