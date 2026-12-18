@@ -95,7 +95,15 @@ class LunarService {
 
     // Approximate geocentric lunar altitude
     function getAltitude(moment, latitude, longitude) {
+        return horizontalPosition(moment, latitude, longitude, false);
+    }
 
+    function getMoonDialPosition(location, moment) {
+        var coords = location.toDegrees();
+        return horizontalPosition(moment, coords[0], coords[1], true);
+    }
+
+    function horizontalPosition(moment, latitude, longitude, forDial) {
         var d = getDays(moment);
         var moon = getMoonPosition(moment);
 
@@ -125,16 +133,21 @@ class LunarService {
         var hourAngle = radians(sidereal) - ra;
         var lat = radians(latitude);
 
-        var altitude = Math.asin(
-            Math.sin(lat) * Math.sin(dec)
-            + Math.cos(lat) * Math.cos(dec)
-            * Math.cos(hourAngle)
-        );
-
-        return altitude * 180.0 / Math.PI;
+        var meridian = Math.cos(dec) * Math.cos(hourAngle);
+        var up = Math.sin(lat) * z + Math.cos(lat) * meridian;
+        if (!forDial) {
+            // Keep rise/set sampling geocentric and avoid computing bearings.
+            return Math.asin(up) * 180.0 / Math.PI;
+        }
+        var east = -Math.cos(dec) * Math.sin(hourAngle);
+        var north = Math.cos(lat) * z - Math.sin(lat) * meridian;
+        var horizontal = Math.sqrt(east*east + north*north);
+        // Shift the observer to Earth's surface using mean lunar distance.
+        var elevation = Math.atan2(up - 6371.0 / 384400.0, horizontal) * 180.0 / Math.PI;
+        return [horizontal < 0.001 ? null : Math.atan2(east, north), elevation];
     }
 
-    // Return [moonrise, moonset] for the local day
+    // Keep today's rise and use tomorrow's set only if today's is missing.
     function getRiseSet(location, now) {
 
         var coordinates = location.toDegrees();
@@ -163,10 +176,17 @@ class LunarService {
             midnight, latitude, longitude
         ) - 0.125;
 
-        // Sample the moon's altitude every 30 minutes
+        // Allow for a clock change, checking the local date at each crossing.
+        var tomorrow = Gregorian.info(
+            midnight.add(new Time.Duration(36 * 3600)), Time.FORMAT_SHORT
+        );
         for (var seconds = 1800;
-                 seconds <= 86400;
+                 seconds <= 49 * 3600;
                  seconds += 1800) {
+
+            if (moonset != null && (moonrise != null || seconds > 25 * 3600)) {
+                break;
+            }
 
             var moment = midnight.add(
                 new Time.Duration(seconds)
@@ -192,9 +212,11 @@ class LunarService {
                     )
                 );
 
-                if (previous < 0) {
+                var day = Gregorian.info(eventTime, Time.FORMAT_SHORT).day;
+                if (previous < 0 && day == date.day) {
                     moonrise = eventTime;
-                } else {
+                } else if (previous >= 0 && moonset == null &&
+                           (day == date.day || day == tomorrow.day)) {
                     moonset = eventTime;
                 }
             }

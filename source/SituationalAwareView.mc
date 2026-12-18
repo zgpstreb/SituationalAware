@@ -1,5 +1,7 @@
 
 using Toybox.Activity;
+using Toybox.ActivityMonitor;
+using Toybox.SensorHistory;
 using Toybox.Graphics;
 using Toybox.System;
 using Toybox.Time;
@@ -17,11 +19,18 @@ enum DisplayMode {
 class SituationalAwareView extends WatchUi.WatchFace {
 
     private var _displayMode = MODE_CLOCK;
+    private var _showHealth = false;
+    private var _altitudeGraph;
+    private var _showWeather = false;
+    private var _showSky = false;
     private var _width = 0;
     private var _height = 0;
+    private var _ink = Graphics.COLOR_WHITE;
+    private var _paper = Graphics.COLOR_BLACK;
 
     private var _solarService;
     private var _lunarService;
+    private var _faceLocation;
 
     // ==========================================
     // Initialization
@@ -29,9 +38,9 @@ class SituationalAwareView extends WatchUi.WatchFace {
 
     function initialize() {
         WatchFace.initialize();
-
         _solarService = new SolarService();
         _lunarService = new LunarService();
+        _faceLocation = new FaceLocation();
     }
 
     // ==========================================
@@ -41,6 +50,44 @@ class SituationalAwareView extends WatchUi.WatchFace {
     function cycleDisplayMode() {
         _displayMode = (_displayMode + 1) % 3;
 
+        WatchUi.requestUpdate();
+    }
+
+    function handleDetailPress(x, y) {
+        if (_showSky) {
+            _showSky = false;
+        } else if (_showWeather) {
+            _showWeather = false;
+        } else if (_altitudeGraph != null) {
+            _altitudeGraph = null;
+        } else if (!_showHealth && x >= _width / 5 && x <= _width * 4 / 5 &&
+                   y >= _height * 77 / 100 && y <= _height * 93 / 100) {
+            _showSky = true;
+        } else if (!_showHealth && x >= _width / 10 && x <= _width * 9 / 10 &&
+                   y > _height * 38 / 100 && y < _height * 60 / 100) {
+            if (x > _width / 2) {
+                _showWeather = true;
+            } else {
+                _altitudeGraph = new AltitudeGraph();
+            }
+        } else {
+            return false;
+        }
+        WatchUi.requestUpdate();
+        return true;
+    }
+
+    function isDateRegion(x, y) {
+        return (
+            x >= (_width * 20) / 100 &&
+            x <= (_width * 80) / 100 &&
+            y >= (_height * 4) / 100 &&
+            y < (_height * 17) / 100
+        );
+    }
+
+    function toggleHealthFace() {
+        _showHealth = !_showHealth;
         WatchUi.requestUpdate();
     }
 
@@ -59,17 +106,27 @@ class SituationalAwareView extends WatchUi.WatchFace {
 
     function onUpdate(dc) {
 
-        dc.setColor(
-            Graphics.COLOR_WHITE,
-            Graphics.COLOR_BLACK
-        );
+        dc.setColor(_ink, _paper);
 
         _width = dc.getWidth();
         _height = dc.getHeight();
 
         dc.clear();
 
+        if (_showWeather) {
+            drawWeatherFace(dc);
+            return;
+        }
         var now = Time.now();
+        if (_showSky) {
+            drawSkyDial(dc, now);
+            return;
+        }
+        if (_altitudeGraph != null) {
+            _altitudeGraph.draw(dc, now, Activity.getActivityInfo(), _ink);
+            return;
+        }
+
         var clock = System.getClockTime();
 
         var date = Gregorian.info(
@@ -89,8 +146,8 @@ class SituationalAwareView extends WatchUi.WatchFace {
         // Default values when data is unavailable
 
         var altitude = "--";
-        var latitude = "--";
-        var longitude = "--";
+        var latitude = "NO LOCATION";
+        var longitude = "GET GPS FIX";
 
         var sunrise = "--:--";
         var sunset = "--:--";
@@ -101,34 +158,22 @@ class SituationalAwareView extends WatchUi.WatchFace {
         var moonrise = "--:--";
         var moonset = "--:--";
 
-        // Lunar phase does not require GPS
-
-        var moonPhase = _lunarService.getPhase(now);
-
         // Retrieve activity and location information
 
         var activity = Activity.getActivityInfo();
 
-        if (activity != null) {
+        if (activity != null && activity.altitude != null) {
+            altitude = (activity.altitude * 3.28084).format("%.0f") + " ft";
+        }
 
-            // Altitude
-
-            if (activity.altitude != null) {
-
-                altitude =
-                    (activity.altitude * 3.28084)
-                    .format("%.0f") + " ft";
-            }
-
-            // Location-dependent information
-
-            if (activity.currentLocation != null) {
-
-                var location = activity.currentLocation;
-                var degrees = location.toDegrees();
-
-                latitude = degrees[0].format("%.4f");
-                longitude = degrees[1].format("%.4f");
+        if (!_showHealth || _displayMode != MODE_CLOCK) {
+            var location = _faceLocation.resolve(activity, now);
+            if (location != null) {
+                var degrees = location.toDegrees() as Toybox.Lang.Array;
+                var prefix = _faceLocation.prefix;
+                var precision = prefix.equals("") ? "%.4f" : "%.2f";
+                latitude = prefix + "LAT " + degrees[0].format(precision);
+                longitude = prefix + "LON " + degrees[1].format(precision);
 
                 // Sunrise and sunset
 
@@ -156,16 +201,17 @@ class SituationalAwareView extends WatchUi.WatchFace {
 
                 // Moonrise and moonset
 
-                var lunarEvents =
-                    _lunarService.getRiseSet(
-                        location,
-                        now
-                    );
-
-                if (lunarEvents instanceof Toybox.Lang.Array) {
-
-                    moonrise = formatMoment(lunarEvents[0]);
-                    moonset = formatMoment(lunarEvents[1]);
+                if (!_showHealth) {
+                    var lunarEvents = _lunarService.getRiseSet(location, now);
+                    if (lunarEvents instanceof Toybox.Lang.Array) {
+                        moonrise = formatMoment(lunarEvents[0]);
+                        moonset = formatMoment(lunarEvents[1]);
+                        if (lunarEvents[1] != null &&
+                            Gregorian.info(lunarEvents[1], Time.FORMAT_SHORT).day !=
+                            Gregorian.info(now, Time.FORMAT_SHORT).day) {
+                            moonset += "+1";
+                        }
+                    }
                 }
             }
         }
@@ -206,21 +252,20 @@ class SituationalAwareView extends WatchUi.WatchFace {
             (h * 38) / 100
         );
 
-        // Altitude
+        if (_showHealth) {
+            drawHealthFace(dc, activity);
+            return;
+        }
 
-        drawCentered(
-            dc,
-            (h * 44) / 100,
-            Graphics.FONT_XTINY,
-            "ALTITUDE"
-        );
+        // Altitude and outdoor temperature
+        var temperature = formatTemperature(Weather.getCurrentConditions());
 
-        drawCentered(
-            dc,
-            (h * 53) / 100,
-            Graphics.FONT_SMALL,
-            altitude
-        );
+        var left = w * 30 / 100;
+        var right = w * 70 / 100;
+        drawText(dc, left, h * 44 / 100, Graphics.FONT_XTINY, "ALTITUDE");
+        drawText(dc, right, h * 44 / 100, Graphics.FONT_XTINY, "TEMP");
+        drawText(dc, left, h * 53 / 100, Graphics.FONT_SMALL, altitude);
+        drawText(dc, right, h * 53 / 100, Graphics.FONT_SMALL, temperature);
 
         // Second separator
 
@@ -237,7 +282,7 @@ class SituationalAwareView extends WatchUi.WatchFace {
             dc,
             moonrise,
             moonset,
-            moonPhase
+            _lunarService.getPhase(now)
         );
 
         // Latitude
@@ -246,7 +291,7 @@ class SituationalAwareView extends WatchUi.WatchFace {
             dc,
             (h * 81) / 100,
             Graphics.FONT_XTINY,
-            "LAT " + latitude
+            latitude
         );
 
         // Longitude
@@ -255,8 +300,145 @@ class SituationalAwareView extends WatchUi.WatchFace {
             dc,
             (h * 88) / 100,
             Graphics.FONT_XTINY,
-            "LON " + longitude
+            longitude
         );
+    }
+
+    function drawSkyDial(dc, now) {
+        var location = _faceLocation.resolve(Activity.getActivityInfo(), now);
+        var x = _width / 2;
+        var y = _height / 2;
+        var r = _width * 32 / 100;
+        var font = Graphics.FONT_XTINY;
+        drawCentered(dc, _height / 10, font, "N");
+        drawCentered(dc, _height * 90 / 100, font, "S");
+        drawText(dc, _width / 10, y, font, "W");
+        drawText(dc, _width * 9 / 10, y, font, "E");
+        dc.drawCircle(x, y, r);
+        for (var i = 0; i < 24; i++) {
+            var a = i * Math.PI / 12;
+            var inner = r - (i % 6 == 0 ? r / 8 : r / 20);
+            dc.drawLine(x + r*Math.sin(a), y - r*Math.cos(a),
+                        x + inner*Math.sin(a), y - inner*Math.cos(a));
+        }
+        if (location == null) {
+            drawCentered(dc, y, font, "NO LOCATION");
+            return;
+        }
+        var sun = _solarService.getSunPosition(location, now);
+        var moon = _lunarService.getMoonDialPosition(location, now);
+        // Separate the markers radially when they share a bearing.
+        var moonRadius = r;
+        if (sun[0] != null && moon[0] != null && Math.cos(sun[0] - moon[0]) > 0.97) {
+            moonRadius = r * 4 / 5;
+        }
+        var step = _height * 9 / 100;
+        drawBody(dc, "SUN", sun, r, Graphics.COLOR_YELLOW, y - 2*step);
+        drawBody(dc, "MOON", moon, moonRadius, _ink, y + step);
+        var source = _faceLocation.prefix;
+        drawCentered(dc, y, font, source == "" ? "N FIXED" : source + "LOC");
+    }
+
+    function drawBody(dc, label, position, r, color, row) {
+        var x = _width / 2;
+        var y = _height / 2;
+        var angle = position[0];
+        var elevation = position[1];
+        var bearing = "--";
+        if (angle != null) {
+            var degrees = Math.round(angle * 180 / Math.PI + 360).toNumber() % 360;
+            var points = ["N","NE","E","SE","S","SW","W","NW"];
+            bearing = degrees.format("%03d") + "° " + points[(degrees + 22) / 45 % 8];
+            var sx = x + r*Math.sin(angle);
+            var sy = y - r*Math.cos(angle);
+            dc.setColor(_paper, Graphics.COLOR_TRANSPARENT);
+            dc.fillCircle(sx, sy, r / 12 + 2);
+            dc.setColor(color, Graphics.COLOR_TRANSPARENT);
+            if (elevation >= 0) {
+                dc.fillCircle(sx, sy, r / 12);
+            } else {
+                dc.drawCircle(sx, sy, r / 12);
+            }
+        }
+        dc.setColor(color, Graphics.COLOR_TRANSPARENT);
+        dc.drawText(x, row, Graphics.FONT_XTINY, label + " " + bearing,
+            Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
+        drawCentered(dc, row + _height * 9 / 100, Graphics.FONT_XTINY,
+            "ELEV " + elevation.format("%.1f") + "°");
+    }
+
+    function formatTemperature(conditions) {
+        if (conditions == null || conditions.temperature == null) {
+            return "--";
+        }
+        var degrees = conditions.temperature.toFloat();
+        if (System.getDeviceSettings().temperatureUnits == System.UNIT_STATUTE) {
+            return (degrees * 1.8 + 32).format("%.0f") + "°F";
+        }
+        return degrees.format("%.0f") + "°C";
+    }
+
+    function drawWeatherFace(dc) {
+        var conditions = Weather.getCurrentConditions();
+        var speed = "--";
+        var direction = "--";
+        var humidity = "--";
+        var pressure = "--";
+        if (conditions != null) {
+            if (conditions.windSpeed != null) {
+                var mph = System.getDeviceSettings().distanceUnits == System.UNIT_STATUTE;
+                speed = (conditions.windSpeed * (mph ? 2.23694 : 3.6)).format("%.1f")
+                    + (mph ? " mph" : " km/h");
+            }
+            if (conditions.windBearing != null) {
+                var points = ["N", "NE", "E", "SE", "S", "SW", "W", "NW"];
+                direction = points[((conditions.windBearing + 22.5) / 45).toNumber() % 8];
+            }
+            if (conditions.relativeHumidity != null) {
+                humidity = conditions.relativeHumidity.toString() + "%";
+            }
+            if (conditions.pressure != null) {
+                pressure = (conditions.pressure / 100.0).format("%.1f") + " hPa";
+            }
+        }
+        drawWeatherRow(dc, 11, "TEMP", formatTemperature(conditions));
+        drawWeatherRow(dc, 33, "WIND", speed + "  " + direction);
+        drawWeatherRow(dc, 55, "HUMIDITY", humidity);
+        drawWeatherRow(dc, 77, "PRESSURE", pressure);
+    }
+
+    function drawWeatherRow(dc, y, label, value) {
+        drawCentered(dc, _height * y / 100, Graphics.FONT_XTINY, label);
+        drawCentered(dc, _height * (y + 10) / 100, Graphics.FONT_SMALL, value);
+    }
+
+    function drawHealthFace(dc, activity) {
+        var steps = ActivityMonitor.getInfo().steps;
+        var bpm = activity != null ? activity.currentHeartRate : null;
+        if (bpm == null || bpm <= 0) {
+            var heart = SensorHistory.getHeartRateHistory({ :period => 1 }).next();
+            bpm = heart != null ? heart.data : null;
+        }
+
+        var sample = SensorHistory.getBodyBatteryHistory({ :period => 1 }).next();
+        var battery = sample != null ? sample.data : null;
+
+        drawMetric(dc, 48, "STEPS", steps, 0x55CCFF);
+        drawMetric(dc, 63, "HEART RATE", bpm != null && bpm > 0 ? bpm : null, 0xFF6666);
+        drawMetric(dc, 78, "BODY BATTERY", battery, 0x55DD99);
+    }
+
+    function drawMetric(dc, percent, label, value, color) {
+        var y = (_height * percent) / 100;
+        var left = (_width * 17) / 100;
+        var right = _width - left;
+        var text = value == null ? "--" : value.toNumber().toString();
+        dc.setColor(_ink, Graphics.COLOR_TRANSPARENT);
+        dc.drawText(left, y, Graphics.FONT_XTINY, label,
+            Graphics.TEXT_JUSTIFY_LEFT | Graphics.TEXT_JUSTIFY_VCENTER);
+        dc.setColor(color, Graphics.COLOR_TRANSPARENT);
+        dc.drawText(right, y, Graphics.FONT_MEDIUM, text,
+            Graphics.TEXT_JUSTIFY_RIGHT | Graphics.TEXT_JUSTIFY_VCENTER);
     }
 
     // ==========================================
@@ -297,7 +479,7 @@ class SituationalAwareView extends WatchUi.WatchFace {
     function drawText(dc, x, y, font, value) {
 
         dc.setColor(
-            Graphics.COLOR_WHITE,
+            _ink,
             Graphics.COLOR_TRANSPARENT
         );
 
@@ -503,7 +685,7 @@ class SituationalAwareView extends WatchUi.WatchFace {
         // Draw the dark lunar disk
 
         dc.setColor(
-            Graphics.COLOR_BLACK,
+            _paper,
             Graphics.COLOR_TRANSPARENT
         );
 
@@ -512,7 +694,7 @@ class SituationalAwareView extends WatchUi.WatchFace {
         // Draw the illuminated portion
 
         dc.setColor(
-            Graphics.COLOR_WHITE,
+            _ink,
             Graphics.COLOR_TRANSPARENT
         );
 

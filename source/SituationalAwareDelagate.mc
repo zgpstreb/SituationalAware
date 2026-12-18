@@ -16,6 +16,15 @@ class SituationalAwareDelegate
 
         var coordinates = clickEvent.getCoordinates();
 
+        if (_view.handleDetailPress(coordinates[0], coordinates[1])) {
+            return true;
+        }
+
+        if (_view.isDateRegion(coordinates[0], coordinates[1])) {
+            _view.toggleHealthFace();
+            return true;
+        }
+
         if (_view.isTimeRegion(
                 coordinates[0],
                 coordinates[1])) {
