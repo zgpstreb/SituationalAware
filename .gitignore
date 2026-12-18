@@ -1,6 +1,12 @@
-/WatchFace/bin/
-/Widget/bin/
+# Connect IQ build and deployment output
+bin/
 /deploy/
+
+# Local HTML exports of the Markdown guides
+/0DEPLOYMENT.html
+/0PUBLISHING.html
+
+# Signing keys and store packages
 *.der
 *.pem
 *.iq
